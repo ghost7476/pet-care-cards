@@ -1,5 +1,5 @@
 // Pet Care & Clinical Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "pet-care-cards-pwa-v20261219-6";
+const CACHE_NAME = "pet-care-cards-pwa-v20261219-8";
 
 const CORE_ASSETS = [
   "./",
@@ -21,7 +21,8 @@ const CORE_ASSETS = [
   "./data/health_cards.js",
   "./data/visuals_overlay.js",
   "./data/clinical_overlay.js",
-  "./data/scenarios_data.js"
+  "./data/scenarios_data.js",
+  "./data/reference_db.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -51,18 +52,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Network-first with cache fallback so updates apply immediately while preserving full offline PWA support
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          const cacheKey = new Request(url.origin + url.pathname);
+          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });
