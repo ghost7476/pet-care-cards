@@ -1648,3 +1648,24 @@ html.dark-mode .quick-sos-label { color: #FDBA74; }
 @media (max-width: 760px) {
   .quick-sos-strip { margin: 8px 10px 0; padding: 8px 10px; }
 }
+
+
+/* Mindmap Learning Hub Home Link */
+.nav-link-btn.hub-home-link {
+  border-color: #334155;
+  background: #F1F5F9;
+  color: #1E293B;
+}
+.nav-link-btn.hub-home-link:hover {
+  background: #1E293B;
+  color: #FFF;
+}
+html.dark-mode .nav-link-btn.hub-home-link {
+  border-color: #475569;
+  background: #1E293B;
+  color: #E2E8F0;
+}
+html.dark-mode .nav-link-btn.hub-home-link:hover {
+  background: #334155;
+  color: #FFF;
+}
