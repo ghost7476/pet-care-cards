@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>寵物高發疾病症狀與急慢性中毒心智圖卡｜Pet Care Cards</title>
+  <title>寵物高發疾病症狀與急慢性中毒心智圖卡｜14 大寵物臨床圖鑑</title>
+  <meta name="description" content="14 大寵物高發疾病症狀、急慢性中毒與 35 組國際獸醫指引臨床參考／醫病溝通分頁。" />
+  <meta property="og:title" content="寵物高發疾病症狀、急慢性中毒與臨床溝通圖卡（14 大寵物）" />
+  <meta property="og:image" content="https://ghost7476.github.io/pet-care-cards/og-cover.svg" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#B91C1C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-9" />
-  <link rel="stylesheet" href="visuals.css?v=20261219-9" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-9" />
+  <link rel="stylesheet" href="styles.css?v=20261219-10" />
+  <link rel="stylesheet" href="visuals.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="疾病與中毒圖卡工具列">
@@ -43,13 +46,9 @@
                 <span>📱 社群衛教限動卡（9:16）</span>
                 <span class="export-menu-sub">1080×1920 精選衛教卡</span>
               </button>
-              <button class="export-menu-item" data-export-mode="anki-card" type="button">
-                <span>🃏 匯出本卡 Anki (.tsv)</span>
-                <span class="export-menu-sub">單卡知識點匯入 Anki 記憶牌組</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-level" type="button">
-                <span>🗂 匯出本篩選 Anki (.tsv)</span>
-                <span class="export-menu-sub">匯出目前篩選範圍全部卡片</span>
+              <button class="export-menu-item" data-export-mode="copy-summary" type="button">
+                <span>📋 複製本卡重點摘要</span>
+                <span class="export-menu-sub">一鍵複製純文字傳給家人／保母</span>
               </button>
             </div>
           </div>
@@ -72,6 +71,8 @@
         <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
         <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
         <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
+        <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
+        <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
       </div>
     </div>
   </nav>
@@ -90,11 +91,11 @@
 
   <script>window.APP_MODE = "health";</script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-  <script src="data/health_cards.js?v=20261219-9"></script>
-  <script src="data/visuals_overlay.js?v=20261219-9"></script>
-  <script src="data/clinical_overlay.js?v=20261219-9"></script>
-  <script src="visuals.js?v=20261219-9"></script>
-  <script src="app.js?v=20261219-9"></script>
-  <script src="site_ux.js?v=20261219-9"></script>
+  <script src="data/health_cards.js?v=20261219-10"></script>
+  <script src="data/visuals_overlay.js?v=20261219-10"></script>
+  <script src="data/clinical_overlay.js?v=20261219-10"></script>
+  <script src="visuals.js?v=20261219-10"></script>
+  <script src="app.js?v=20261219-10"></script>
+  <script src="site_ux.js?v=20261219-10"></script>
 </body>
 </html>

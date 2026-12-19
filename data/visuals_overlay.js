@@ -1366,3 +1366,164 @@ Object.assign(window.PET_VISUALS, {
     ]
   }
 });
+
+
+// Phase 4 Popular SVG Visuals (+5 requested high-utility diagrams)
+Object.assign(window.PET_VISUALS, {
+  // 1. 狗狗壓力與警告升級 5 階段光譜尺
+  "DOG-B01": {
+    tabs: [
+      {
+        id: "scale",
+        icon: "🎚",
+        label: "犬類警告升級光譜尺",
+        badge: "光譜尺",
+        type: "scale",
+        data: {
+          title: "犬類衝突升級階梯（Canine Ladder of Aggression）五階段光譜",
+          subtitle: "狗狗從不會「無預警咬人」！看懂前期溫和安定訊號立刻給空間，永遠不會走到低吼或咬人。",
+          leftLabel: "禮貌降溫（安定訊號）",
+          midLabel: "明確警告（低吼露齒）",
+          rightLabel: "被迫防衛（撲咬）",
+          steps: [
+            {
+              shortLabel: "Lv.1 微焦慮",
+              levelTag: "安定訊號",
+              color: "#10B981",
+              jp: "[[打哈欠、快速舔鼻、撇頭不看你、假裝聞地板]]",
+              zh: "禮貌表達「我有點不自在，請放慢動作」。",
+              scene: "立刻放緩動作、停止擁抱或逼近"
+            },
+            {
+              shortLabel: "Lv.2 退避",
+              levelTag: "想離開",
+              color: "#84CC16",
+              jp: "[[起身走開、耳朵緊貼後壓、尾巴下垂夾緊、彎腰縮身]]",
+              zh: "試圖主動拉開距離結束互動。",
+              scene: "千萬不要追上去硬抓或拉回來！"
+            },
+            {
+              shortLabel: "Lv.3 定格",
+              levelTag: "高度警戒",
+              color: "#F59E0B",
+              jp: "[[全身突然僵硬定格、露出眼白（鯨魚眼）、尾巴高舉小幅快震]]",
+              zh: "已逼近忍耐極限，再進一步就會發出聲音警告！",
+              scene: "立刻停手、側身緩慢後退"
+            },
+            {
+              shortLabel: "Lv.4 低吼",
+              levelTag: "最後警告",
+              color: "#EA580C",
+              jp: "[[發出低沉喉音低吼、皺鼻掀唇露犬齒、身體僵直緊盯]]",
+              zh: "最後的安全警報器！[[絕對不可處罰低吼]]，否則下次會直接跳過警告咬人。",
+              scene: "立刻撤離壓力源，事後排查疼痛或資源衝突"
+            },
+            {
+              shortLabel: "Lv.5 咬擊",
+              levelTag: "被迫防衛",
+              color: "#DC2626",
+              jp: "[[空咬警告（Air Snap）→ 實質啃咬]]",
+              zh: "所有溫和訊號都被忽視後的最後防衛手段。",
+              scene: "尋求獸醫（先排痛）＋正向行為訓練師協助"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // 2. 貓咪居家安全與資源配置黃金公式積木條
+  "CAT-C01": {
+    slots: {
+      label: "養貓居家安全與資源配置「黃金五積木」",
+      hint: "做好這 5 項，直接擋掉 80% 都市貓咪意外與壓力性膀胱炎！",
+      blocks: [
+        { text: "全屋防墜網", role: "安全底線", kind: "verb" },
+        { text: "貓砂盆 N+1", role: "分散無蓋大盆", kind: "core" },
+        { text: "垂直跳台躲藏", role: "領地安全感", kind: "noun" },
+        { text: "多點寬水碗＋濕食", role: "40-60ml/kg", kind: "mod" },
+        { text: "睡前 15 分狩獵", role: "放電不夜跑", kind: "particle" }
+      ]
+    }
+  },
+
+  // 3. 成兔 80% 牧草黃金飲食積木條
+  "RAB-C02": {
+    slots: {
+      label: "成兔每日飲食「黃金比例積木條」（防牙刺、尿鈣與腸胃停滯）",
+      hint: "成兔（6 個月以上）請將高鈣苜蓿草換成提摩西／果園草！",
+      blocks: [
+        { text: "80%+ 無限牧草", role: "提摩西／果園草", kind: "core" },
+        { text: "10% 新鮮深綠葉菜", role: "洗淨擦乾適量", kind: "mod" },
+        { text: "5% 定量單一飼料", role: "體重 2–3%", kind: "noun" },
+        { text: "重陶瓷大水碗", role: "天天換淨水", kind: "particle" },
+        { text: "零澱粉／極少量果乾", role: "禁麵包餅乾", kind: "verb" }
+      ]
+    }
+  },
+
+  // 4. 魚缸每週換水不倒缸 5 步 SOP 積木條（追加至既有 FSH-C01）
+  "FSH-C01": {
+    slots: {
+      label: "觀賞魚每週換水「不倒缸 5 步 SOP 公式」",
+      hint: "絕不整缸全換、絕不用自來水沖洗陶瓷環生化濾材！",
+      blocks: [
+        { text: "1. 抽掉 20–30% 舊水", role: "順便吸底砂便便", kind: "noun" },
+        { text: "2. 原缸舊水涮濾棉", role: "保護硝化菌不死", kind: "core" },
+        { text: "3. 新水 100% 除氯", role: "水質穩定劑／曝氣", kind: "particle" },
+        { text: "4. 確認溫差 < 2°C", role: "防震盪白點病", kind: "mod" },
+        { text: "5. 緩慢沿缸壁注入", role: "不衝散底砂驚嚇魚", kind: "verb" }
+      ]
+    },
+    tabs: window.PET_VISUALS["FSH-C01"].tabs
+  },
+
+  // 5. 新領養狗狗 3-3-3 適應期時間軸
+  "DOG-C01": {
+    tabs: [
+      {
+        id: "timeline",
+        icon: "⏱",
+        label: "新寵到家 3-3-3 適應軸",
+        badge: "時間軸",
+        type: "timeline",
+        data: {
+          title: "領養／新接狗狗回家「3 天・3 週・3 個月」心理適應時間軸",
+          subtitle: "給毛孩足夠的時間建立安全感，前幾天退縮、不吃或發抖完全正常，切忌急著強迫社交！",
+          tracks: [
+            {
+              tag: "前 3 天",
+              color: "#F59E0B",
+              nuance: "壓力緊繃與防備期（不逼迫！）",
+              nowX: 130,
+              band: { x1: 60, x2: 200, label: "躲藏、胃口差、試探環境安全" },
+              points: [{ x: 130, label: "給安靜小窩、不帶去人多處" }],
+              jp: "這幾天牠可能[[不敢吃飯、一直躲角落或發抖]]，重點是保持安靜規律、絕不勉強親友輪流抱牠！",
+              zh: "先把安全休息區與穩定散步如廁節奏建立起來。"
+            },
+            {
+              tag: "第 3 週",
+              color: "#0EA5E9",
+              nuance: "開始放鬆與展現真實個性期",
+              nowX: 300,
+              band: { x1: 200, x2: 400, label: "熟悉作息、開始互動與測試界線" },
+              points: [{ x: 300, label: "展開溫和正向訓練與社會化" }],
+              jp: "慢慢理解這個家是安全的，[[真實活潑或調皮個性開始浮現]]，正是建立生活規矩與正向獎勵的黃金期！",
+              zh: "固定吃飯、嗅聞散步與獨處短練節奏。"
+            },
+            {
+              tag: "第 3 個月",
+              color: "#10B981",
+              nuance: "深度信任與真正把這當成家",
+              nowX: 480,
+              band: { x1: 400, x2: 550, label: "建立緊密依附與穩定安全感" },
+              points: [{ x: 480, label: "彼此默契成形！" }],
+              jp: "狗狗已[[完全信任你與這個家]]，情緒與作息趨於穩定，成為最可靠的家人！",
+              zh: "持續維持定期健康檢查與每月心絲蟲驅蟲。"
+            }
+          ]
+        }
+      }
+    ]
+  }
+});

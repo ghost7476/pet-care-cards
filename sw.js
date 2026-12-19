@@ -1,5 +1,5 @@
 // Pet Care & Clinical Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "pet-care-cards-pwa-v20261219-9";
+const CACHE_NAME = "pet-care-cards-pwa-v20261219-10";
 
 const CORE_ASSETS = [
   "./",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./reference.html",
   "./manifest.json",
   "./icon.svg",
+  "./og-cover.svg",
   "./styles.css",
   "./visuals.css",
   "./site_ux.css",

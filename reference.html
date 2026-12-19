@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>症狀反查表・急慢性毒物庫・看診前 SOAP 病史卡｜Pet Care Cards</title>
+  <title>症狀反查・44 類毒物庫・居家監測儀表・就醫準備與 SOAP 病史卡｜Pet Care Cards</title>
+  <meta name="description" content="跨 14 大寵物症狀反查表、44 類急慢性毒物庫、SRR 熟睡呼吸計時器、FGS 疼痛打分器、HHHHHMM 高齡量表、急診電話簿與 SOAP 看診病史卡。" />
+  <meta property="og:title" content="寵物臨床互動工具箱：症狀反查、毒物庫、SRR/FGS 監測與 SOAP 病史卡" />
+  <meta property="og:image" content="https://ghost7476.github.io/pet-care-cards/og-cover.svg" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0369A1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-9" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-9" />
+  <link rel="stylesheet" href="styles.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
   <style>
     .ref-wrap { max-width: 960px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
-    .ref-tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; background: var(--bg-card); padding: 8px; border-radius: 14px; border: 1.5px solid #DCE3EA; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .ref-tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg-card); padding: 8px; border-radius: 14px; border: 1.5px solid #DCE3EA; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
     html.dark-mode .ref-tool-tabs { background: #1E293B; border-color: #334155; }
-    .ref-tab-btn { flex: 1 1 auto; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 13.5px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; transition: all 0.15s ease; text-align: center; }
+    .ref-tab-btn { flex: 1 1 auto; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 13px; font-weight: 800; padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: all 0.15s ease; text-align: center; white-space: nowrap; }
     html.dark-mode .ref-tab-btn { background: #0F172A; border-color: #475569; color: #CBD5E1; }
     .ref-tab-btn.active { background: #0369A1; color: #FFF; border-color: #0369A1; }
     .ref-panel { display: none; }
@@ -33,7 +36,7 @@
     html.dark-mode .tox-table th { background: #0F172A; }
     html.dark-mode .tox-table td { border-bottom-color: #334155; }
 
-    /* Symptom Checker Cards */
+    /* Symptom Checker */
     .sym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 760px) { .sym-grid { grid-template-columns: 1fr; } }
     .sym-card { border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 13px 14px; background: #F8FAFC; display: flex; flex-direction: column; gap: 7px; }
@@ -54,6 +57,42 @@
     .sym-row strong { color: var(--text-main); }
     .sym-link { align-self: flex-start; margin-top: 2px; text-decoration: none; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: #1D4ED8; color: #FFF; }
 
+    /* Monitoring Widgets */
+    .mon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 780px) { .mon-grid { grid-template-columns: 1fr; } }
+    .mon-card { border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 15px; background: #F8FAFC; display: flex; flex-direction: column; gap: 10px; }
+    html.dark-mode .mon-card { background: #0F172A; border-color: #334155; }
+    .mon-card-title { font-size: 15.5px; font-weight: 900; color: var(--text-main); }
+    .mon-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; }
+    .srr-big-btn { border: none; border-radius: 14px; padding: 18px 14px; font-size: 17px; font-weight: 900; background: linear-gradient(135deg, #0F766E, #0369A1); color: #FFF; cursor: pointer; box-shadow: 0 6px 16px rgba(3,105,161,0.22); }
+    .srr-big-btn:active { transform: scale(0.98); }
+    .srr-big-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mon-result { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .mon-result.ok { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .mon-result.warn { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .mon-result.danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    html.dark-mode .mon-result.ok { background: rgba(22,101,52,0.35); color: #86EFAC; border-color: #166534; }
+    html.dark-mode .mon-result.warn { background: rgba(146,64,14,0.35); color: #FDE68A; border-color: #92400E; }
+    html.dark-mode .mon-result.danger { background: rgba(153,27,27,0.4); color: #FCA5A5; border-color: #991B1B; }
+    .fgs-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.8px; padding: 5px 0; border-bottom: 1px dashed #E2E8F0; }
+    html.dark-mode .fgs-row { border-bottom-color: #334155; }
+    .fgs-btns { display: flex; gap: 4px; }
+    .fgs-btn { border: 1.5px solid #CBD5E1; background: var(--bg-card); color: var(--text-main); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 8px; cursor: pointer; }
+    .fgs-btn.active { background: #4F46E5; color: #FFF; border-color: #4F46E5; }
+    .qol-row { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+    .qol-row-head { display: flex; justify-content: space-between; font-weight: 700; }
+    .history-list { font-size: 12px; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
+    .history-item { display: flex; justify-content: space-between; background: var(--bg-card); padding: 4px 8px; border-radius: 6px; border: 1px solid #E2E8F0; }
+    html.dark-mode .history-item { background: #1E293B; border-color: #334155; }
+
+    /* Vet Prep & Phonebook */
+    .prep-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .prep-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 10px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+    html.dark-mode .prep-list li { background: #0F172A; border-color: #334155; }
+    .vet-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #F8FAFC; border: 1.5px solid #CBD5E1; }
+    html.dark-mode .vet-item { background: #0F172A; border-color: #334155; }
+    .vet-call-btn { text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #16A34A; color: #FFF; }
+
     /* SOAP Card */
     .soap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 700px) { .soap-grid { grid-template-columns: 1fr; } }
@@ -72,7 +111,9 @@
     @media (max-width: 760px) {
       .ref-wrap { padding: 0 10px; }
       .ref-section { padding: 14px 12px; }
-      .ref-tab-btn { font-size: 12.5px; padding: 7px 10px; }
+      .ref-tool-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .ref-tool-tabs::-webkit-scrollbar { display: none; }
+      .ref-tab-btn { flex: 0 0 auto; font-size: 12.5px; padding: 7px 10px; }
     }
   </style>
 </head>
@@ -105,26 +146,30 @@
         <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
         <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
         <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
+        <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
+        <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
       </div>
     </div>
   </nav>
 
   <main class="ref-wrap">
     <div class="ref-tool-tabs" role="tablist" aria-label="速查工具分頁">
-      <button class="ref-tab-btn active" data-ref-tab="symptom" type="button">🔎 症狀反查自檢表</button>
-      <button class="ref-tab-btn" data-ref-tab="tox" type="button">☠️ 急慢性毒物庫（40項）</button>
-      <button class="ref-tab-btn" data-ref-tab="soap" type="button">🩺 SOAP 看診病史卡</button>
+      <button class="ref-tab-btn active" data-ref-tab="symptom" type="button">🔎 症狀反查（26項）</button>
+      <button class="ref-tab-btn" data-ref-tab="tox" type="button">☠️ 毒物庫（44項）</button>
+      <button class="ref-tab-btn" data-ref-tab="monitor" type="button">⏱ 居家監測儀表</button>
+      <button class="ref-tab-btn" data-ref-tab="vetprep" type="button">🏥 就醫準備／電話簿</button>
+      <button class="ref-tab-btn" data-ref-tab="soap" type="button">🩺 SOAP 病史卡</button>
     </div>
 
     <!-- Tab 1: Symptom Reverse-Lookup Checker -->
     <section class="ref-section ref-panel active" data-ref-panel="symptom">
-      <h1 class="ref-title">🔎 跨物種症狀反查自檢表</h1>
-      <p class="ref-sub">先選上方「物種」，再依異常部位或關鍵字（如：喘氣、磨牙、尿不出來、側浮、脫肛）反查高度懷疑疾病、急診紅綠燈與一鍵直達臨床分頁。</p>
+      <h1 class="ref-title">🔎 跨 14 物種症狀反查自檢表</h1>
+      <p class="ref-sub">先選上方「物種」，再依異常部位或關鍵字（如：喘氣、磨牙、尿不出來、側浮、脫肛、低血糖）反查高度懷疑疾病、急診紅綠燈與一鍵直達臨床分頁。</p>
       <div class="tox-controls">
         <input id="symSearch" class="search-input" style="min-width:220px;flex:1;" type="search" placeholder="搜尋症狀（張口喘氣、尿不出、歪頭、浮頭...）" />
         <select id="symGroup" class="nav-select">
           <option value="ALL">全部異常部位</option>
-          <option value="breath">🫁 呼吸異常</option>
+          <option value="breath">🫁 呼吸與熱急症</option>
           <option value="gi">🤢 消化與拒食</option>
           <option value="urinary">🚽 泌尿與生殖</option>
           <option value="neuro">🧠 神經與行動</option>
@@ -135,9 +180,9 @@
       <div id="symGrid" class="sym-grid"></div>
     </section>
 
-    <!-- Tab 2: Expanded 32-Item Toxicology Lookup -->
+    <!-- Tab 2: Expanded 44-Item Toxicology Lookup -->
     <section class="ref-section ref-panel" data-ref-panel="tox">
-      <h2 class="ref-title">☠️ 跨物種急／慢性毒物與禁忌紅綠燈速查（40 大類）</h2>
+      <h2 class="ref-title">☠️ 跨 14 物種急／慢性毒物與禁忌紅綠燈速查（44 大類）</h2>
       <p class="ref-sub">涵蓋食物、觀葉植物、居家香氛／毒氣、人用藥與特寵禁用抗生素；可搭配上方物種按鈕與下方風險級別即時過濾。</p>
       <div class="tox-controls">
         <input id="toxSearch" class="search-input" style="min-width:220px;flex:1;" type="search" placeholder="搜尋毒物（百合、木糖醇、黃金葛、精油、抗生素...）" />
@@ -164,7 +209,97 @@
       </div>
     </section>
 
-    <!-- Tab 3: SOAP-Ready Owner Handoff Card -->
+    <!-- Tab 3: Home Clinical Monitoring Tools -->
+    <section class="ref-section ref-panel" data-ref-panel="monitor">
+      <h2 class="ref-title">⏱ 飼主居家臨床監測儀表（本機離線儲存）</h2>
+      <p class="ref-sub">心臟病、高齡貓狗與慢性病必備四大互動量測器，所有數據僅存於您的瀏覽器本機，並可一鍵填入「SOAP 病史卡」帶給獸醫！</p>
+      <div class="mon-grid">
+        <!-- 1. SRR Timer -->
+        <div class="mon-card">
+          <div class="mon-card-title">🫁 熟睡呼吸次數（SRR）30 秒計時器</div>
+          <p class="mon-desc">在犬貓<strong>完全熟睡</strong>時按「開始計時」，胸口每起伏一次（一吸一吐）點一下大按鈕，30 秒後自動 ×2 換算每分鐘次數（健康標準 &lt; 30 次/分）。</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="srrStartBtn" class="tool-btn primary" type="button">▶ 開始 30 秒計時</button>
+            <button id="srrResetBtn" class="tool-btn" type="button">重置</button>
+            <span id="srrTimerLabel" style="font-size:14px;font-weight:900;color:#0369A1;">剩餘 30 秒</span>
+          </div>
+          <button id="srrTapBtn" class="srr-big-btn" type="button" disabled>👆 胸口起伏點這裡（目前 0 次）</button>
+          <div id="srrResult" class="mon-result">尚未量測（犬貓熟睡正常值 &lt; 30 次/分）</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="srrSaveBtn" class="tool-btn" type="button" disabled>💾 存入本機紀錄</button>
+            <button id="srrToSoapBtn" class="tool-btn" type="button" disabled>🩺 帶入 SOAP 病史卡</button>
+          </div>
+          <div id="srrHistory" class="history-list"></div>
+        </div>
+
+        <!-- 2. FGS Pain Scorer -->
+        <div class="mon-card">
+          <div class="mon-card-title">🐱 貓咪疼痛表情量表（FGS 0–10 分）</div>
+          <p class="mon-desc">依蒙特婁大學獸醫量表，逐項評估 0（放鬆）/ 1（中度緊繃）/ 2（明顯疼痛）；<strong>總分 ≥ 4 分</strong>為臨床建議止痛介入閾值。</p>
+          <div id="fgsRows"></div>
+          <div id="fgsResult" class="mon-result ok">總分 0 / 10 分：🟢 無痛放鬆狀態</div>
+          <button id="fgsToSoapBtn" class="tool-btn" type="button">🩺 將 FGS 分數帶入 SOAP 病史卡</button>
+        </div>
+
+        <!-- 3. HHHHHMM Senior QOL -->
+        <div class="mon-card">
+          <div class="mon-card-title">🐾 高齡生活品質量表（HHHHHMM 0–70 分）</div>
+          <p class="mon-desc">每項 0（極差）– 10（極佳），<strong>總分 &gt; 35 分</strong>為可接受生活品質基準，建議每週紀錄觀察趨勢。</p>
+          <div id="qolRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="qolResult" class="mon-result ok">總分 56 / 70 分：🟢 生活品質良好</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="qolSaveBtn" class="tool-btn" type="button">💾 存入本週紀錄</button>
+            <button id="qolToSoapBtn" class="tool-btn" type="button">🩺 帶入 SOAP 病史卡</button>
+          </div>
+          <div id="qolHistory" class="history-list"></div>
+        </div>
+
+        <!-- 4. Daily Water Intake & PU/PD Calc -->
+        <div class="mon-card">
+          <div class="mon-card-title">💧 犬貓每日飲水量與「多喝多尿」計算機</div>
+          <p class="mon-desc">輸入體重（kg）與今日總喝水量（ml，含濕食水分），自動評估是否達標或超過「多喝多尿（PU/PD &gt; 100 ml/kg）」警訊！</p>
+          <div class="soap-field">
+            <label for="wWeight">寵物體重（公斤 kg）</label>
+            <input id="wWeight" type="number" step="0.1" min="0.5" placeholder="例：4.5" />
+          </div>
+          <div class="soap-field">
+            <label for="wIntake">今日估算總飲水量（毫升 ml，選填）</label>
+            <input id="wIntake" type="number" step="10" min="0" placeholder="例：250" />
+          </div>
+          <div id="wResult" class="mon-result">請輸入體重自動計算建議每日飲水量</div>
+          <button id="wToSoapBtn" class="tool-btn" type="button">🩺 將飲水數據帶入 SOAP 病史卡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Taiwan Vet Prep & Emergency Phonebook -->
+    <section class="ref-section ref-panel" data-ref-panel="vetprep">
+      <h2 class="ref-title">🏥 就醫前緊急準備檢核 ＋ 我的急診醫院電話簿</h2>
+      <p class="ref-sub">慌張時最容易漏帶關鍵證據！出門前快速勾選檢核表，並預先存好自家附近「日診＋24H 急診／特寵專科」電話（僅存於您本機裝置）。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="tool-btn primary" id="prepDogCatBtn" type="button">🐶🐱 犬貓急診檢核</button>
+        <button class="tool-btn" id="prepExoticBtn" type="button">🐰🐹🦜🐢 特寵急診檢核</button>
+      </div>
+      <ul id="prepList" class="prep-list"></ul>
+
+      <hr style="margin:18px 0;border:none;border-top:1.5px dashed #CBD5E1;" />
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;color:var(--text-main);">📞 我的常去與 24H 急診／特寵醫院電話簿</h3>
+      <p class="ref-sub">強烈建議在毛孩健康時就先存好 1 間常去醫院＋1 間 24 小時急診（特寵飼主必存專科醫院），半夜急用一鍵撥號！</p>
+      <div class="soap-grid" style="margin-bottom:10px;">
+        <div class="soap-field">
+          <label for="vetName">醫院名稱與科別備註</label>
+          <input id="vetName" type="text" placeholder="例：XX 動物醫院（24H 急診／兔鳥特寵）" />
+        </div>
+        <div class="soap-field">
+          <label for="vetPhone">聯絡電話</label>
+          <input id="vetPhone" type="tel" placeholder="例：02-2345-6789" />
+        </div>
+      </div>
+      <button id="addVetBtn" class="tool-btn primary" type="button">➕ 新增至本機急診電話簿</button>
+      <div id="vetList" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;"></div>
+    </section>
+
+    <!-- Tab 5: SOAP-Ready Owner Handoff Card -->
     <section class="ref-section ref-panel" data-ref-panel="soap">
       <h2 class="ref-title">🩺 看診前「結構化病史回報卡（SOAP-Ready）」</h2>
       <p class="ref-sub">在前往醫院途中填寫重點，支援「一鍵複製純文字」或「匯出 PNG 圖片」出示給獸醫師看，30 秒讓醫生精準掌握病程！</p>
@@ -182,8 +317,8 @@
           <input id="sOnset" type="text" placeholder="例：昨晚 10 點開始拒食、吐黃水 2 次" />
         </div>
         <div class="soap-field">
-          <label for="sMetrics">量化數據（SRR 熟睡呼吸 / 飲水 / 排泄）</label>
-          <input id="sMetrics" type="text" placeholder="例：SRR 34 次/分、近 12 小時未排便、尿塊變大" />
+          <label for="sMetrics">量化數據（SRR 熟睡呼吸 / FGS / HHHHHMM / 飲水）</label>
+          <input id="sMetrics" type="text" placeholder="例：SRR 34 次/分、FGS 5/10、近 12h 未排便" />
         </div>
         <div class="soap-field" style="grid-column: 1 / -1;">
           <label for="sExposure">疑似暴露史與現用藥物（食物 / 植物 / 精油 / 慢性病藥）</label>
@@ -207,7 +342,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-  <script src="data/reference_db.js?v=20261219-9"></script>
+  <script src="data/reference_db.js?v=20261219-10"></script>
   <script>
     (() => {
       let activeSpecies = "ALL";
@@ -219,16 +354,23 @@
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
-      // Switch between 3 tools
+      function activateToolTab(target) {
+        toolTabBtns.forEach((b) => b.classList.toggle("active", b.dataset.refTab === target));
+        toolPanels.forEach((p) => p.classList.toggle("active", p.dataset.refPanel === target));
+      }
+
       toolTabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const target = btn.dataset.refTab;
-          toolTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-          toolPanels.forEach((p) => p.classList.toggle("active", p.dataset.refPanel === target));
+          activateToolTab(btn.dataset.refTab);
+          history.replaceState(null, "", `#${btn.dataset.refTab}`);
         });
       });
 
-      // Species filter applies to both Symptom Checker and Toxicology Lookup
+      const initHash = window.location.hash.replace(/^#/, "");
+      if (["symptom", "tox", "monitor", "vetprep", "soap"].includes(initHash)) {
+        activateToolTab(initHash);
+      }
+
       speciesTabs.forEach((btn) => {
         btn.addEventListener("click", () => {
           activeSpecies = btn.dataset.level;
@@ -238,7 +380,7 @@
         });
       });
 
-      // 1. Symptom Reverse-Lookup Checker
+      // ===== 1. Symptom Checker =====
       const symSearch = document.getElementById("symSearch");
       const symGroup = document.getElementById("symGroup");
       const symGrid = document.getElementById("symGrid");
@@ -256,30 +398,26 @@
         });
         symCount.textContent = `顯示 ${rows.length} / ${db.length} 項異常症狀`;
         symGrid.innerHTML = rows.length
-          ? rows
-              .map(
-                (r) => `
-                <article class="sym-card ${esc(r.urgency)}">
-                  <div class="sym-top">
-                    <span class="sym-badge ${esc(r.urgency)}">${esc(r.urgencyLabel)}</span>
-                    <span>${esc(r.groupLabel)}</span>
-                    <span class="sym-sp">· ${esc(r.speciesLabel)}</span>
-                  </div>
-                  <div class="sym-title">${esc(r.symptom)}</div>
-                  <div class="sym-row"><strong>高度懷疑（DDx）：</strong>${esc(r.ddx)}</div>
-                  <div class="sym-row"><strong>處置重點：</strong>${esc(r.action)}</div>
-                  ${r.link ? `<a class="sym-link" href="${esc(r.link.url)}">${esc(r.link.label)}</a>` : ""}
-                </article>
-              `
-              )
-              .join("")
+          ? rows.map((r) => `
+              <article class="sym-card ${esc(r.urgency)}">
+                <div class="sym-top">
+                  <span class="sym-badge ${esc(r.urgency)}">${esc(r.urgencyLabel)}</span>
+                  <span>${esc(r.groupLabel)}</span>
+                  <span class="sym-sp">· ${esc(r.speciesLabel)}</span>
+                </div>
+                <div class="sym-title">${esc(r.symptom)}</div>
+                <div class="sym-row"><strong>高度懷疑（DDx）：</strong>${esc(r.ddx)}</div>
+                <div class="sym-row"><strong>處置重點：</strong>${esc(r.action)}</div>
+                ${r.link ? `<a class="sym-link" href="${esc(r.link.url)}">${esc(r.link.label)}</a>` : ""}
+              </article>
+            `).join("")
           : `<div class="empty-state" style="grid-column:1/-1;">找不到符合條件的症狀紀錄，請切換物種或試試其他關鍵字。</div>`;
       }
       symSearch.addEventListener("input", renderSymptoms);
       symGroup.addEventListener("change", renderSymptoms);
       renderSymptoms();
 
-      // 2. Toxicology Lookup (32 items)
+      // ===== 2. Toxicology Lookup =====
       const toxSearch = document.getElementById("toxSearch");
       const toxLevel = document.getElementById("toxLevel");
       const toxBody = document.getElementById("toxBody");
@@ -297,19 +435,332 @@
         });
         toxCount.textContent = `顯示 ${rows.length} / ${db.length} 項毒物禁忌`;
         toxBody.innerHTML = rows.length
-          ? rows
-              .map(
-                (r) =>
-                  `<tr><td style="white-space:nowrap;"><strong>${esc(r.badge)}</strong></td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.speciesLabel)}</td><td>${esc(r.detail)}</td></tr>`
-              )
-              .join("")
+          ? rows.map((r) => `<tr><td style="white-space:nowrap;"><strong>${esc(r.badge)}</strong></td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.speciesLabel)}</td><td>${esc(r.detail)}</td></tr>`).join("")
           : `<tr><td colspan="4" style="text-align:center;color:#64748B;">找不到符合關鍵字的毒物資料</td></tr>`;
       }
       toxSearch.addEventListener("input", renderTox);
       toxLevel.addEventListener("change", renderTox);
       renderTox();
 
-      // 3. SOAP-Ready Owner Handoff Card + PNG Export
+      // Helper to append metric to SOAP card
+      function appendMetricToSoap(text) {
+        const el = document.getElementById("sMetrics");
+        el.value = el.value.trim() ? `${el.value.trim()}；${text}` : text;
+        updateSoap();
+        activateToolTab("soap");
+        history.replaceState(null, "", "#soap");
+      }
+
+      // ===== 3A. SRR 30-Second Timer =====
+      let srrTimer = null;
+      let srrLeft = 30;
+      let srrTaps = 0;
+      let srrFinalBpm = null;
+      const srrStartBtn = document.getElementById("srrStartBtn");
+      const srrResetBtn = document.getElementById("srrResetBtn");
+      const srrTapBtn = document.getElementById("srrTapBtn");
+      const srrTimerLabel = document.getElementById("srrTimerLabel");
+      const srrResult = document.getElementById("srrResult");
+      const srrSaveBtn = document.getElementById("srrSaveBtn");
+      const srrToSoapBtn = document.getElementById("srrToSoapBtn");
+      const srrHistoryEl = document.getElementById("srrHistory");
+
+      function loadSrrHistory() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_srr_hist_v1") || "[]"); } catch {}
+        srrHistoryEl.innerHTML = list.slice(0, 6).map((h) => `<div class="history-item"><span>${esc(h.time)}</span><strong>${h.bpm} 次/分</strong></div>`).join("");
+      }
+      loadSrrHistory();
+
+      function resetSrr() {
+        clearInterval(srrTimer);
+        srrTimer = null;
+        srrLeft = 30;
+        srrTaps = 0;
+        srrFinalBpm = null;
+        srrTimerLabel.textContent = "剩餘 30 秒";
+        srrTapBtn.textContent = "👆 胸口起伏點這裡（目前 0 次）";
+        srrTapBtn.disabled = true;
+        srrStartBtn.disabled = false;
+        srrSaveBtn.disabled = true;
+        srrToSoapBtn.disabled = true;
+        srrResult.className = "mon-result";
+        srrResult.textContent = "尚未量測（犬貓熟睡正常值 < 30 次/分）";
+      }
+
+      srrStartBtn.addEventListener("click", () => {
+        resetSrr();
+        srrTapBtn.disabled = false;
+        srrStartBtn.disabled = true;
+        srrTimer = setInterval(() => {
+          srrLeft--;
+          srrTimerLabel.textContent = `剩餘 ${srrLeft} 秒`;
+          if (srrLeft <= 0) {
+            clearInterval(srrTimer);
+            srrTimer = null;
+            srrTapBtn.disabled = true;
+            srrStartBtn.disabled = false;
+            srrFinalBpm = srrTaps * 2;
+            srrSaveBtn.disabled = false;
+            srrToSoapBtn.disabled = false;
+            if (srrFinalBpm < 30) {
+              srrResult.className = "mon-result ok";
+              srrResult.textContent = `✅ SRR = ${srrFinalBpm} 次/分（正常範圍 < 30）`;
+            } else if (srrFinalBpm <= 35) {
+              srrResult.className = "mon-result warn";
+              srrResult.textContent = `⚠️ SRR = ${srrFinalBpm} 次/分（偏高！請於 1 小時後重測，若持續 > 30 聯繫獸醫）`;
+            } else {
+              srrResult.className = "mon-result danger";
+              srrResult.textContent = `🚨 SRR = ${srrFinalBpm} 次/分（明顯偏快 > 35！心肺警訊請儘速就醫）`;
+            }
+          }
+        }, 1000);
+      });
+
+      srrTapBtn.addEventListener("click", () => {
+        srrTaps++;
+        srrTapBtn.textContent = `👆 胸口起伏點這裡（目前 ${srrTaps} 次）`;
+      });
+      srrResetBtn.addEventListener("click", resetSrr);
+      srrSaveBtn.addEventListener("click", () => {
+        if (srrFinalBpm === null) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_srr_hist_v1") || "[]"); } catch {}
+        const now = new Date();
+        const t = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+        list.unshift({ time: t, bpm: srrFinalBpm });
+        try { localStorage.setItem("pet_srr_hist_v1", JSON.stringify(list.slice(0, 15))); } catch {}
+        loadSrrHistory();
+        srrSaveBtn.disabled = true;
+      });
+      srrToSoapBtn.addEventListener("click", () => {
+        if (srrFinalBpm !== null) appendMetricToSoap(`熟睡呼吸 SRR ${srrFinalBpm} 次/分`);
+      });
+
+      // ===== 3B. FGS Cat Pain Scorer =====
+      const FGS_ITEMS = [
+        { key: "ear", label: "① 耳朵位置（0 朝前 / 1 略分 / 2 外翻壓平）" },
+        { key: "eye", label: "② 眼眶緊繃（0 圓亮 / 1 微瞇 / 2 緊縮瞇眼）" },
+        { key: "muzzle", label: "③ 口鼻緊張（0 圓潤 / 1 略緊 / 2 橢圓繃緊）" },
+        { key: "whisker", label: "④ 鬍鬚變化（0 下垂彎 / 1 略直 / 2 繃直向前）" },
+        { key: "head", label: "⑤ 頭部位置（0 高於肩 / 1 平齊 / 2 低於肩線）" }
+      ];
+      const fgsScores = { ear: 0, eye: 0, muzzle: 0, whisker: 0, head: 0 };
+      const fgsRowsEl = document.getElementById("fgsRows");
+      const fgsResult = document.getElementById("fgsResult");
+
+      function updateFgs() {
+        const total = Object.values(fgsScores).reduce((a, b) => a + b, 0);
+        if (total <= 1) {
+          fgsResult.className = "mon-result ok";
+          fgsResult.textContent = `總分 ${total} / 10 分：🟢 無痛放鬆狀態`;
+        } else if (total <= 3) {
+          fgsResult.className = "mon-result warn";
+          fgsResult.textContent = `總分 ${total} / 10 分：🟡 輕微不適／壓力，建議正面錄影持續觀察`;
+        } else {
+          fgsResult.className = "mon-result danger";
+          fgsResult.textContent = `總分 ${total} / 10 分：🔴 已達 ≥ 4 分疼痛閾值！建議儘速就醫評估止痛`;
+        }
+      }
+      fgsRowsEl.innerHTML = FGS_ITEMS.map((it) => `
+        <div class="fgs-row">
+          <span>${esc(it.label)}</span>
+          <div class="fgs-btns" data-fgs="${it.key}">
+            <button type="button" class="fgs-btn active" data-val="0">0</button>
+            <button type="button" class="fgs-btn" data-val="1">1</button>
+            <button type="button" class="fgs-btn" data-val="2">2</button>
+          </div>
+        </div>
+      `).join("");
+      fgsRowsEl.querySelectorAll(".fgs-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const grp = b.parentElement;
+          fgsScores[grp.dataset.fgs] = Number(b.dataset.val);
+          grp.querySelectorAll(".fgs-btn").forEach((x) => x.classList.toggle("active", x === b));
+          updateFgs();
+        });
+      });
+      document.getElementById("fgsToSoapBtn").addEventListener("click", () => {
+        const total = Object.values(fgsScores).reduce((a, b) => a + b, 0);
+        appendMetricToSoap(`貓咪 FGS 疼痛表情評分 ${total}/10 分`);
+      });
+
+      // ===== 3C. HHHHHMM Senior QOL Scale =====
+      const QOL_ITEMS = [
+        { key: "hurt", label: "H1 疼痛控制（0 劇痛無法控 – 10 無痛）" },
+        { key: "hunger", label: "H2 進食與營養（0 拒食 – 10 正常進食）" },
+        { key: "hydration", label: "H3 水分維持（0 嚴重脫水 – 10 充足）" },
+        { key: "hygiene", label: "H4 衛生潔淨（0 褥瘡失禁難清 – 10 乾淨）" },
+        { key: "happiness", label: "H5 快樂互動（0 抑鬱孤僻 – 10 開心互動）" },
+        { key: "mobility", label: "H6 行動能力（0 無法翻身 – 10 行動自如）" },
+        { key: "more", label: "M 好日子比例（0 全壞日子 – 10 幾乎全好）" }
+      ];
+      const qolScores = { hurt: 8, hunger: 8, hydration: 8, hygiene: 8, happiness: 8, mobility: 8, more: 8 };
+      const qolRowsEl = document.getElementById("qolRows");
+      const qolResult = document.getElementById("qolResult");
+      const qolHistoryEl = document.getElementById("qolHistory");
+
+      function loadQolHistory() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_qol_hist_v1") || "[]"); } catch {}
+        qolHistoryEl.innerHTML = list.slice(0, 6).map((h) => `<div class="history-item"><span>${esc(h.time)}</span><strong>${h.total} / 70 分</strong></div>`).join("");
+      }
+      loadQolHistory();
+
+      function updateQol() {
+        const total = Object.values(qolScores).reduce((a, b) => a + b, 0);
+        if (total > 50) {
+          qolResult.className = "mon-result ok";
+          qolResult.textContent = `總分 ${total} / 70 分：🟢 生活品質良好（> 35 基準）`;
+        } else if (total > 35) {
+          qolResult.className = "mon-result warn";
+          qolResult.textContent = `總分 ${total} / 70 分：🟡 建議加強緩和止痛與居家無障礙支持`;
+        } else {
+          qolResult.className = "mon-result danger";
+          qolResult.textContent = `總分 ${total} / 70 分：🔴 低於 35 分警戒線，建議與主治獸醫深入討論安寧照護`;
+        }
+      }
+      qolRowsEl.innerHTML = QOL_ITEMS.map((it) => `
+        <div class="qol-row">
+          <div class="qol-row-head"><span>${esc(it.label)}</span><span id="qolVal_${it.key}">8</span></div>
+          <input type="range" min="0" max="10" value="8" data-qol="${it.key}" />
+        </div>
+      `).join("");
+      qolRowsEl.querySelectorAll("input[type=range]").forEach((rng) => {
+        rng.addEventListener("input", () => {
+          qolScores[rng.dataset.qol] = Number(rng.value);
+          document.getElementById(`qolVal_${rng.dataset.qol}`).textContent = rng.value;
+          updateQol();
+        });
+      });
+      document.getElementById("qolSaveBtn").addEventListener("click", () => {
+        const total = Object.values(qolScores).reduce((a, b) => a + b, 0);
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_qol_hist_v1") || "[]"); } catch {}
+        const now = new Date();
+        const t = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
+        list.unshift({ time: t, total });
+        try { localStorage.setItem("pet_qol_hist_v1", JSON.stringify(list.slice(0, 15))); } catch {}
+        loadQolHistory();
+      });
+      document.getElementById("qolToSoapBtn").addEventListener("click", () => {
+        const total = Object.values(qolScores).reduce((a, b) => a + b, 0);
+        appendMetricToSoap(`HHHHHMM 高齡生活品質 ${total}/70 分`);
+      });
+
+      // ===== 3D. Daily Water Calculator =====
+      const wWeight = document.getElementById("wWeight");
+      const wIntake = document.getElementById("wIntake");
+      const wResult = document.getElementById("wResult");
+      function updateWater() {
+        const kg = parseFloat(wWeight.value);
+        if (!kg || kg <= 0) {
+          wResult.className = "mon-result";
+          wResult.textContent = "請輸入體重自動計算建議每日飲水量";
+          return;
+        }
+        const minMl = Math.round(kg * 40);
+        const maxMl = Math.round(kg * 60);
+        const pupdMl = Math.round(kg * 100);
+        const intake = parseFloat(wIntake.value);
+        if (!intake && intake !== 0) {
+          wResult.className = "mon-result ok";
+          wResult.textContent = `建議每日總水量：${minMl}–${maxMl} ml（多喝多尿 PU/PD 警戒線：> ${pupdMl} ml/日）`;
+        } else if (intake > pupdMl) {
+          wResult.className = "mon-result danger";
+          wResult.textContent = `🚨 今日 ${intake} ml 已達「多喝多尿（>${pupdMl} ml）」警訊！建議排查腎病／甲亢／糖尿病／子宮蓄膿`;
+        } else if (intake < minMl * 0.75) {
+          wResult.className = "mon-result warn";
+          wResult.textContent = `⚠️ 今日 ${intake} ml 明顯低於建議下限（${minMl} ml），請留意脫水或改濕食誘飲`;
+        } else {
+          wResult.className = "mon-result ok";
+          wResult.textContent = `✅ 今日 ${intake} ml 落在健康區間（建議 ${minMl}–${maxMl} ml，警戒 > ${pupdMl} ml）`;
+        }
+      }
+      wWeight.addEventListener("input", updateWater);
+      wIntake.addEventListener("input", updateWater);
+      document.getElementById("wToSoapBtn").addEventListener("click", () => {
+        const kg = parseFloat(wWeight.value);
+        const intake = parseFloat(wIntake.value);
+        if (kg > 0) appendMetricToSoap(`體重 ${kg} kg，今日飲水量 ${intake || "未填"} ml`);
+      });
+
+      // ===== 4. Vet Prep Checklist & Local Phonebook =====
+      const PREP_DOGCAT = [
+        "穩固外出籠／提籃（貓咪必用硬殼籠＋蓋遮光布減壓；呼吸急喘絕不硬塞壓迫）",
+        "拍下異常影片（喘氣、咳嗽、抽搐、跛行步態、FGS 臉部表情）與嘔吐物／排泄物照片",
+        "疑似誤食毒物時：立刻帶上「完整成分包裝盒」或植物照片，記下誤食時間與體重",
+        "攜帶目前正在服用的所有藥物藥袋、近半年血檢報告與預防針手冊",
+        "急診出發前先致電醫院確認急診醫師在班與是否需預備氧氣箱"
+      ];
+      const PREP_EXOTIC = [
+        "【最重要】出發前務必先致電確認「非犬貓／特寵專科醫師」當班（一般犬貓急診常無法處置兔鳥爬蟲！）",
+        "備妥「溫和保溫」運送箱（兔鼠鳥刺蝟失溫極快；龍貓／雪貂則相反需防悶熱中暑！）",
+        "用乾淨夾鏈袋收集「新鮮排泄物／稀便樣本」帶去供顯微鏡檢或 PCR",
+        "準備平常使用的草／主食清單、UVB 燈使用月數與飼養箱實測溫濕度照片",
+        "兔／天竺鼠／龍貓術前「絕不可像犬貓一樣長時間禁食禁水」，請遵特寵醫囑！"
+      ];
+      const prepListEl = document.getElementById("prepList");
+      const prepDogCatBtn = document.getElementById("prepDogCatBtn");
+      const prepExoticBtn = document.getElementById("prepExoticBtn");
+
+      function renderPrep(items) {
+        prepListEl.innerHTML = items.map((t, i) => `
+          <li><input type="checkbox" id="prep_${i}" style="margin-top:3px;" /><label for="prep_${i}" style="cursor:pointer;">${esc(t)}</label></li>
+        `).join("");
+      }
+      prepDogCatBtn.addEventListener("click", () => {
+        prepDogCatBtn.classList.add("primary");
+        prepExoticBtn.classList.remove("primary");
+        renderPrep(PREP_DOGCAT);
+      });
+      prepExoticBtn.addEventListener("click", () => {
+        prepExoticBtn.classList.add("primary");
+        prepDogCatBtn.classList.remove("primary");
+        renderPrep(PREP_EXOTIC);
+      });
+      renderPrep(PREP_DOGCAT);
+
+      const vetListEl = document.getElementById("vetList");
+      function renderVets() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_vet_phones_v1") || "[]"); } catch {}
+        if (!list.length) {
+          vetListEl.innerHTML = `<div style="font-size:12.5px;color:#64748B;">尚未儲存醫院電話，建議現在就新增 1 間常去醫院與 1 間 24H 急診／特寵專科！</div>`;
+          return;
+        }
+        vetListEl.innerHTML = list.map((v, idx) => `
+          <div class="vet-item">
+            <div><strong>${esc(v.name)}</strong><div style="font-size:12.5px;color:var(--text-sub);">${esc(v.phone)}</div></div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <a class="vet-call-btn" href="tel:${esc(v.phone.replace(/[^0-9+#*]/g, ""))}">📞 撥號</a>
+              <button class="tool-btn" type="button" data-del-vet="${idx}">刪除</button>
+            </div>
+          </div>
+        `).join("");
+        vetListEl.querySelectorAll("[data-del-vet]").forEach((b) => {
+          b.addEventListener("click", () => {
+            list.splice(Number(b.dataset.delVet), 1);
+            try { localStorage.setItem("pet_vet_phones_v1", JSON.stringify(list)); } catch {}
+            renderVets();
+          });
+        });
+      }
+      document.getElementById("addVetBtn").addEventListener("click", () => {
+        const name = document.getElementById("vetName").value.trim();
+        const phone = document.getElementById("vetPhone").value.trim();
+        if (!name || !phone) { alert("請填寫醫院名稱與電話！"); return; }
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("pet_vet_phones_v1") || "[]"); } catch {}
+        list.push({ name, phone });
+        try { localStorage.setItem("pet_vet_phones_v1", JSON.stringify(list)); } catch {}
+        document.getElementById("vetName").value = "";
+        document.getElementById("vetPhone").value = "";
+        renderVets();
+      });
+      renderVets();
+
+      // ===== 5. SOAP Card =====
       const fields = ["sSpecies", "sWeight", "sOnset", "sMetrics", "sExposure", "sEvidence"];
       const soapPreview = document.getElementById("soapPreview");
       function buildSoapText() {
@@ -319,7 +770,7 @@
           `• 物種／品種／年齡／絕育：${v("sSpecies")}`,
           `• 體重與近期變化：${v("sWeight")}`,
           `• 主訴與首次發現時間：${v("sOnset")}`,
-          `• 量化居家指標（SRR／飲水／排泄）：${v("sMetrics")}`,
+          `• 量化居家指標（SRR／FGS／HHHHHMM／飲水）：${v("sMetrics")}`,
           `• 疑似暴露史與現用藥物：${v("sExposure")}`,
           `• 已準備影音證據與想問醫師的問題：${v("sEvidence")}`
         ].join("\n");
@@ -361,6 +812,6 @@
       });
     })();
   </script>
-  <script src="site_ux.js?v=20261219-9"></script>
+  <script src="site_ux.js?v=20261219-10"></script>
 </body>
 </html>

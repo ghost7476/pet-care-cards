@@ -325,3 +325,48 @@ window.SCENARIO_CARDS.push(
     ]
   }
 );
+
+
+// Phase 4 Exotic Species Emergency Scenarios (雪貂、龍貓)
+window.SCENARIO_CARDS.push(
+  {
+    id: "SC-FRT-01",
+    species: "FRT",
+    badge: "🦡 雪貂・低血糖休克急症",
+    urgency: "red",
+    title: "5 歲老雪貂醒來後眼神發呆、雙爪猛抓嘴巴狂流口水、後腳站不穩甚至快抽搐！",
+    quote: "「牠是不是卡到飼料或太想睡？我先給牠喝點水睡一覺明天再看醫生？」",
+    verdict: "🔴 判定：極高度懷疑「胰島素瘤急性低血糖發作」（或異物卡喉）——立刻急救衝特寵！",
+    summary: "3–4 歲以上雪貂極高發胰島素瘤，發呆凝視虛空、爪抓嘴流口水（強烈噁心感）與後肢癱軟是典型低血糖紅旗，拖延恐迅速昏迷抽搐造成腦損傷死亡！",
+    steps: [
+      "① 若已癱軟抽搐或意識不清，用手指沾「極微量蜂蜜或糖漿」輕抹於牙齦內側（絕勿往喉嚨灌防嗆！）。",
+      "② 約 5–10 分鐘稍回神能吞嚥後，立刻餵一小口溫熱高蛋白肉泥穩定血糖（避免單純糖分引發反彈性再掉血糖！）。",
+      "③ 立刻聯繫並前往特寵醫院測血糖，啟動長期控糖藥物與少量多餐高蛋白飲食計畫。"
+    ],
+    links: [
+      { label: "→ 看雪貂三大急症專卡", url: "health.html#FRT/FRT-H01", kind: "card" },
+      { label: "→ 看死睡 vs 低血糖辨別", url: "behavior.html#FRT/FRT-B01", kind: "card" },
+      { label: "🩺 特寵臨床參考", url: "health.html#FRT/FRT-H01?tab=clinical", kind: "clinical" }
+    ]
+  },
+  {
+    id: "SC-CHN-01",
+    species: "CHN",
+    badge: "🐭 龍貓・急性中暑／脹氣急症",
+    urgency: "red",
+    title: "冷氣故障室溫升到 29°C，龍貓雙耳血管爆紅發燙、攤平不動狂流口水！",
+    quote: "「牠看起來熱壞了，我趕快拿冷水沖一下幫牠降溫可以嗎？」",
+    verdict: "🔴 判定：致命「急性熱衰竭中暑」——絕不可碰水！立刻冷氣＋包布冰磚降溫衝特寵！",
+    summary: "龍貓沒有汗腺且底毛極密，超過 27°C 隨時會熱衰竭休克；但直接沖冷水或泡冰水不只會讓毛根悶濕發霉，更會導致末梢血管瞬間收縮反而不利散熱致休克！",
+    steps: [
+      "① 絕對不可用水沖或泡冰水！立刻移至 18–20°C 強冷氣房（或車內強冷氣）。",
+      "② 將冰磚／冰水瓶包覆厚毛巾靠在龍貓身側與腳底散熱，讓牠趴在涼爽大理石板或磁磚上。",
+      "③ 同步火速聯繫特寵急診評估輸液、降腦水腫與後續體溫監測。"
+    ],
+    links: [
+      { label: "→ 看龍貓中暑脹氣專卡", url: "health.html#CHN/CHN-H01", kind: "card" },
+      { label: "→ 看龍貓紅耳警訊卡", url: "behavior.html#CHN/CHN-B01", kind: "card" },
+      { label: "🩺 特寵臨床參考", url: "health.html#CHN/CHN-H01?tab=clinical", kind: "clinical" }
+    ]
+  }
+);

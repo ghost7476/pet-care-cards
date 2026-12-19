@@ -848,3 +848,57 @@ Object.assign(window.PET_CLINICAL, {
     references: ["LafeberVet — Pacman Frog Care & Diseases", "Merck Veterinary Manual — Diseases of Amphibians"]
   }
 });
+
+
+// Phase 4 Exotic Species Clinical Overlay — 雪貂 (FRT) 與 龍貓 (CHN)
+Object.assign(window.PET_CLINICAL, {
+  "FRT-H01": {
+    title: "雪貂胰島素瘤、腎上腺疾病與異物阻塞特寵臨床參考",
+    staging: "雪貂血糖 < 60–70 mg/dL 高度提示胰島素瘤｜公貂腎上腺病合併攝護腺腫大尿閉屬即刻導尿急症",
+    homeMetrics: "發呆抓嘴／抽搐發作時間、最後進食與排便性狀（有無鉛筆細黑便）、尾背掉毛範圍、公貂排尿是否順暢",
+    ddx: ["胰島素瘤 (Insulinoma / 胰臟 β 細胞腫瘤)", "腎上腺皮質增生／腫瘤 (Adrenal Disease)", "橡膠／泡棉消化道異物阻塞", "擴張型心肌病 (DCM) 或淋巴癌", "人類流感病毒感染"],
+    workup: [
+      { test: "空腹（3–4h，勿過久！）血糖量測＋血檢生化", purpose: "確診低血糖（< 60–70 mg/dL）與評估肝腎；切勿對懷疑胰島素瘤雪貂禁食超過 4 小時！" },
+      { test: "腹腔超音波與胸腹腔 X 光", purpose: "檢查腎上腺大小、公貂攝護腺囊腫、胰臟結節與消化道橡膠異物阻塞" }
+    ],
+    treatments: [
+      { phase: "胰島素瘤長期控糖", detail: "依特寵評估手術切除或長期內科用藥（如 Prednisolone ± Diazoxide），搭配每 4–6 小時高蛋白無碳水肉泥。" },
+      { phase: "腎上腺病與阻塞處置", detail: "腎上腺病首選皮下植入 Deslorelin（Suprelorin）緩釋晶片；橡膠異物阻塞則需緊急內視鏡或開腹手術取出。" }
+    ],
+    vetDiscussion: [
+      "這次測得的血糖數值是多少？目前建議內科藥物控制還是評估手術？",
+      "公雪貂掉毛合併排尿困難，腹超有看到腎上腺與攝護腺腫大嗎？適合植入 Suprelorin 晶片嗎？",
+      "回家萬一又發生低血糖抽搐，急救塗蜂蜜後下一步的復健餵食與回診標準是什麼？"
+    ],
+    contraindications: [
+      "嚴禁對雪貂長時間禁食（> 4 小時恐直接誘發致命低血糖休克）",
+      "禁止餵食人用止痛藥（普拿疼／NSAIDs）、葡萄、洋蔥與含糖澱粉點心"
+    ],
+    references: ["LafeberVet — Ferret Insulinoma & Adrenal Disease", "BSAVA Manual of Rodents and Ferrets"]
+  },
+
+  "CHN-H01": {
+    title: "龍貓熱衰竭中暑、急性胃脹氣（Bloat）與齒科牙根特寵臨床參考",
+    staging: "中暑（耳紅流涎）與急性胃脹氣（腹硬停便）均屬高死亡率特寵急症；齒科牙根延伸需靠影像學分期",
+    homeMetrics: "發病當下室溫與濕度、最後排便時間與便便大小照片、是否誤食果乾堅果、有無流淚或下巴潮濕",
+    ddx: ["急性熱衰竭中暑 (Heatstroke，室溫 > 27°C)", "急性胃腸鼓脹 (Bloat) 或腸胃停滯", "臼齒牙刺與牙根過度延伸 (Elongated Tooth Roots)", "皮黴菌感染 (Trichophyton mentagrophytes)", "公龍貓毛環纏繞 (Hair Ring)"],
+    workup: [
+      { test: "腹腔 X 光（脹氣急診）與頭顱 X 光／CT（齒科）", purpose: "確認胃腸積氣嚴重度與阻塞風險；頭顱影像是評估牙根有無穿刺鼻淚管或下顎骨的黃金標準" },
+      { test: "皮膚伍氏燈與黴菌培養／顯微鏡檢", purpose: "確診人畜共通皮黴菌感染並規劃口服／外用安全療程" }
+    ],
+    treatments: [
+      { phase: "中暑與脹氣急診", detail: "漸進安全降溫、溫熱輸液支持、積極止痛、胃腸減壓評估；未排除阻塞前切忌盲目灌食草粉。" },
+      { phase: "齒科與黴菌長期管理", detail: "氣麻下專用器械修磨牙刺、長期止痛追蹤；皮黴菌須完成完整療程並丟棄受汙染木屋＋除濕至 40–50%。" }
+    ],
+    vetDiscussion: [
+      "腹腔 X 光看是單純停滯還是危險的急性胃鼓脹（Bloat）？現在可以開始灌草粉嗎？",
+      "頭顱 X 光看臼齒牙根有往鼻淚管或下顎骨延伸嗎？之後建議隔幾個月定期修磨？",
+      "皮黴菌療程需要吃藥幾週？家裡其他寵物與家人接觸時該如何防護消毒？"
+    ],
+    contraindications: [
+      "嚴禁用水幫龍貓洗澡或在中暑時直接浸冰水（致休克與黴菌惡化）",
+      "嚴禁口服盤尼西林類／林可黴素等對龍貓盲腸具致命毒性之抗生素"
+    ],
+    references: ["LafeberVet — Chinchilla Dental Disease, Bloat & Heatstroke", "BSAVA Manual of Rodents and Ferrets"]
+  }
+});

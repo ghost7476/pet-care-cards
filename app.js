@@ -8,7 +8,7 @@
         : window.CARE_CARDS || [];
 
   const STORAGE_KEY = `pet_cards_state_${mode}_v1`;
-  const VALID_SPECIES = ["ALL", "DOG", "CAT", "RAB", "HAM", "BRD", "TRT", "GCK", "FSH", "GNP", "SGL", "HDG", "FRG"];
+  const VALID_SPECIES = ["ALL", "DOG", "CAT", "RAB", "HAM", "BRD", "TRT", "GCK", "FSH", "GNP", "SGL", "HDG", "FRG", "FRT", "CHN"];
 
   const SPECIES_LABELS = {
     DOG: "🐶 狗",
@@ -22,7 +22,9 @@
     GNP: "🦫 天竺鼠",
     SGL: "🐿️ 蜜袋鼯",
     HDG: "🦔 刺蝟",
-    FRG: "🐸 角蛙"
+    FRG: "🐸 角蛙",
+    FRT: "🦡 雪貂",
+    CHN: "🐭 龍貓"
   };
 
   const state = {
@@ -629,30 +631,34 @@
     }
   }
 
-  function exportAnki(scope) {
+  async function copyCardSummary() {
     const filtered = getFilteredCards();
-    const list = scope === "card" ? [filtered[state.currentIndex]].filter(Boolean) : filtered;
-    if (!list.length) return;
-
-    const rows = [];
-    list.forEach((c) => {
-      c.branches.forEach((b) => {
-        b.items.forEach((it) => {
-          const front = `[${c.id} ${c.title}] ${b.title}：${stripMarkers(it.main)}`;
-          const back = `${stripMarkers(it.detail || c.memory || "")}`;
-          const tags = `pet-care ${c.species} ${mode}`;
-          rows.push(`${front.replace(/\t|\n/g, " ")}\t${back.replace(/\t|\n/g, " ")}\t${tags}`);
-        });
+    const card = filtered[state.currentIndex];
+    if (!card) return;
+    const lines = [
+      `【${SPECIES_LABELS[card.species] || card.species}｜${card.id} ${card.title}】`,
+      `▶ 核心重點：${stripMarkers(card.core)}`,
+      ""
+    ];
+    card.branches.forEach((b) => {
+      lines.push(`${b.num}. ${b.title}`);
+      b.items.forEach((it) => {
+        lines.push(`  • ${it.tag ? `[${it.tag}] ` : ""}${stripMarkers(it.main)}`);
       });
     });
-
-    const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/tab-separated-values;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = scope === "card" ? `${list[0].id}_anki.tsv` : `pet_cards_${mode}_${state.level}_anki.tsv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    if (card.mistake) {
+      lines.push("", `⚠️ 常見誤區：✕ ${card.mistake.wrong}`, `✓ 正確做法：${stripMarkers(card.mistake.right)}`);
+    }
+    if (card.memory) {
+      lines.push("", `📌 一句話記住：${stripMarkers(card.memory)}`);
+    }
+    lines.push("", `🔗 線上完整圖卡：${window.location.href}`);
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      alert("✅ 已複製本卡照護重點摘要！可直接貼到 LINE 群組分享給家人或保母。");
+    } catch {
+      alert("瀏覽器未授權剪貼簿，請直接截圖或使用「匯出 PNG」。");
+    }
   }
 
   // Event bindings
@@ -716,8 +722,7 @@
       item.addEventListener("click", () => {
         exportMenu.classList.remove("open");
         const m = item.dataset.exportMode;
-        if (m === "anki-card") exportAnki("card");
-        else if (m === "anki-level") exportAnki("level");
+        if (m === "copy-summary") copyCardSummary();
         else exportPng(m);
       });
     });

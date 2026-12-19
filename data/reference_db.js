@@ -378,3 +378,41 @@ window.SYMPTOM_CHECKER_DB.push(
     link: { label: "→ 看角蛙五大急症速判表", url: "health.html#FRG/FRG-H01?tab=matrix" }
   }
 );
+
+
+// Phase 4 Exotic Species Toxicology (+4 -> 44 items) & Symptom Checker (+2 -> 26 items)
+window.TOX_DB.push(
+  { level: "acute", badge: "🔴 急性劇毒", name: "橡膠／海綿／泡棉／矽膠物品（雪貂致命吞食阻塞）", species: ["FRT"], speciesLabel: "🦡 雪貂", detail: "雪貂極愛啃吞軟膠類異物，卡住腸道 24–48h 內即可引發腸壞死穿孔急症！" },
+  { level: "acute", badge: "🔴 急性劇毒", name: "普拿疼／木糖醇／葡萄乾／含糖水果（雪貂劇毒與低血糖誘因）", species: ["FRT"], speciesLabel: "🦡 雪貂", detail: "普拿疼與葡萄乾具劇烈肝腎毒；高糖與澱粉會誘發中老年頭號殺手胰島素瘤。" },
+  { level: "acute", badge: "🔴 急性劇毒", name: "盤尼西林類口服抗生素與水洗洗澡（龍貓禁忌）", species: ["CHN"], speciesLabel: "🐭 龍貓", detail: "錯誤口服抗生素會殺光盲腸好菌致腸毒血症；水洗會讓極密皮毛失溫發霉！" },
+  { level: "chronic", badge: "🟠 慢性中毒", name: "新鮮蔬果／葡萄乾／堅果／高糖果乾（龍貓脹氣脂肪肝）", species: ["CHN"], speciesLabel: "🐭 龍貓", detail: "高糖高油高水食物極易在龍貓消化道發酵引發致命急性胃脹氣（Bloat）與脂肪肝。" }
+);
+
+window.SYMPTOM_CHECKER_DB.push(
+  {
+    id: "SYM-25",
+    group: "neuro",
+    groupLabel: "🧠 神經行動",
+    urgency: "red",
+    urgencyLabel: "🔴 立刻急救",
+    species: ["FRT"],
+    speciesLabel: "🦡 雪貂",
+    symptom: "眼神發呆凝視虛空、雙爪猛抓嘴巴狂流口水、後肢無力搖晃甚至抽搐昏迷",
+    ddx: "胰島素瘤急性低血糖（3–4 歲以上極高發）、橡膠異物卡喉／腸阻塞",
+    action: "若昏迷抽搐先將極微量蜂蜜輕抹牙齦內側（勿硬灌），回神餵少量高蛋白肉泥並火速送特寵！",
+    link: { label: "→ 看雪貂低血糖臨床參考", url: "health.html#FRT/FRT-H01?tab=clinical" }
+  },
+  {
+    id: "SYM-26",
+    group: "breath",
+    groupLabel: "🫁 呼吸熱急症",
+    urgency: "red",
+    urgencyLabel: "🔴 立刻降溫急診",
+    species: ["CHN"],
+    speciesLabel: "🐭 龍貓",
+    symptom: "雙耳血管爆紅發燙、攤平喘氣流口水，或腹部硬脹如鼓、磨牙停便",
+    ddx: "急性熱衰竭中暑（> 27°C 致命！）、急性胃脹氣（Bloat）",
+    action: "中暑絕不可碰水！立刻開 18–20°C 強冷氣＋包布冰磚降溫並火速送特寵；脹氣未照 X 光勿硬灌草粉。",
+    link: { label: "→ 看龍貓中暑與脹氣專卡", url: "health.html#CHN/CHN-H01?tab=clinical" }
+  }
+);

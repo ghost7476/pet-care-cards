@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>寵物全齡照護與中老年養護心智圖卡｜Pet Care Cards</title>
+  <title>寵物全齡照護與中老年養護心智圖卡｜14 大寵物 PWA 圖鑑</title>
+  <meta name="description" content="涵蓋犬、貓、兔、倉鼠、鳥、龜、守宮、魚、天竺鼠、蜜袋鼯、刺蝟、角蛙、雪貂、龍貓等 14 大寵物的新手照護、高齡安寧、行為忍痛、急慢性中毒與醫病溝通心智圖卡 PWA。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="寵物全齡照護、行為解讀與臨床健康心智圖卡（14 大寵物）" />
+  <meta property="og:description" content="99 張心智圖卡、35 組獸醫指引臨床分頁、症狀反查自檢表、SRR/FGS/HHHHHMM 居家監測與 SOAP 看診病史卡，支援離線 PWA！" />
+  <meta property="og:image" content="https://ghost7476.github.io/pet-care-cards/og-cover.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0F766E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-9" />
-  <link rel="stylesheet" href="visuals.css?v=20261219-9" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-9" />
+  <link rel="stylesheet" href="styles.css?v=20261219-10" />
+  <link rel="stylesheet" href="visuals.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="寵物圖卡工具列">
@@ -43,13 +49,9 @@
                 <span>📱 社群衛教限動卡（9:16）</span>
                 <span class="export-menu-sub">1080×1920 精選衛教卡</span>
               </button>
-              <button class="export-menu-item" data-export-mode="anki-card" type="button">
-                <span>🃏 匯出本卡 Anki (.tsv)</span>
-                <span class="export-menu-sub">單卡知識點匯入 Anki 記憶牌組</span>
-              </button>
-              <button class="export-menu-item" data-export-mode="anki-level" type="button">
-                <span>🗂 匯出本篩選 Anki (.tsv)</span>
-                <span class="export-menu-sub">匯出目前篩選範圍全部卡片</span>
+              <button class="export-menu-item" data-export-mode="copy-summary" type="button">
+                <span>📋 複製本卡重點摘要</span>
+                <span class="export-menu-sub">一鍵複製純文字傳給家人／保母</span>
               </button>
             </div>
           </div>
@@ -72,12 +74,24 @@
         <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
         <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
         <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
+        <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
+        <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
       </div>
     </div>
   </nav>
 
+  <div class="quick-sos-strip" role="region" aria-label="緊急與監測快捷入口">
+    <span class="quick-sos-label">🚨 寵物現在不舒服或準備看醫生？</span>
+    <div class="quick-sos-links">
+      <a class="quick-sos-pill" href="reference.html#symptom">🔎 症狀反查自檢</a>
+      <a class="quick-sos-pill" href="scenarios.html">🚨 急診情境拆解</a>
+      <a class="quick-sos-pill monitor" href="reference.html#monitor">⏱ SRR / FGS 監測</a>
+      <a class="quick-sos-pill alt" href="reference.html#soap">🩺 SOAP 看診病史卡</a>
+    </div>
+  </div>
+
   <div class="med-disclaimer-bar" role="note">
-    <span>🩺 <strong>全齡照護與臨床溝通圖鑑（12 大常見家庭與特寵全收錄）：</strong>本網站依國際獸醫指引彙整，協助飼主早期觀察與看診溝通，<strong>不可取代獸醫師診斷</strong>；緊急狀況請立即聯繫急診或特寵專科醫院。</span>
+    <span>🩺 <strong>全齡照護與臨床溝通圖鑑（14 大常見家庭與特寵全收錄）：</strong>本網站依國際獸醫指引彙整，協助飼主早期觀察與看診溝通，<strong>不可取代獸醫師診斷</strong>；緊急狀況請立即聯繫急診或特寵專科醫院。</span>
   </div>
 
   <div class="card-nav-strip">
@@ -90,11 +104,11 @@
 
   <script>window.APP_MODE = "care";</script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-  <script src="data/care_cards.js?v=20261219-9"></script>
-  <script src="data/visuals_overlay.js?v=20261219-9"></script>
-  <script src="data/clinical_overlay.js?v=20261219-9"></script>
-  <script src="visuals.js?v=20261219-9"></script>
-  <script src="app.js?v=20261219-9"></script>
-  <script src="site_ux.js?v=20261219-9"></script>
+  <script src="data/care_cards.js?v=20261219-10"></script>
+  <script src="data/visuals_overlay.js?v=20261219-10"></script>
+  <script src="data/clinical_overlay.js?v=20261219-10"></script>
+  <script src="visuals.js?v=20261219-10"></script>
+  <script src="app.js?v=20261219-10"></script>
+  <script src="site_ux.js?v=20261219-10"></script>
 </body>
 </html>

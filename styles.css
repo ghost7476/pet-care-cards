@@ -1583,3 +1583,68 @@ html.dark-mode .species-row-label {
 .level-tab.active[data-level="SGL"] { background: #6D28D9; border-color: #6D28D9; }
 .level-tab.active[data-level="HDG"] { background: #78350F; border-color: #78350F; }
 .level-tab.active[data-level="FRG"] { background: #3F6212; border-color: #3F6212; }
+
+
+/* =========================================================
+   Phase 4 Exotic Species Themes (FRT Ferret, CHN Chinchilla)
+   ========================================================= */
+.theme-FRT {
+  --theme-primary: #334155;
+  --theme-soft: #F1F5F9;
+  --theme-border: #94A3B8;
+  --theme-hl: rgba(51, 65, 85, 0.2);
+}
+.theme-CHN {
+  --theme-primary: #475569;
+  --theme-soft: #F8FAFC;
+  --theme-border: #CBD5E1;
+  --theme-hl: rgba(71, 85, 105, 0.2);
+}
+.level-tab.active[data-level="FRT"] { background: #334155; border-color: #334155; }
+.level-tab.active[data-level="CHN"] { background: #475569; border-color: #475569; }
+
+/* Quick Emergency Banner Strip on Home */
+.quick-sos-strip {
+  max-width: 960px;
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FEF2F2 100%);
+  border: 1.5px solid #FDBA74;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html.dark-mode .quick-sos-strip {
+  background: linear-gradient(135deg, rgba(154, 52, 18, 0.28) 0%, rgba(153, 27, 27, 0.28) 100%);
+  border-color: rgba(251, 146, 60, 0.45);
+}
+.quick-sos-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #9A3412;
+}
+html.dark-mode .quick-sos-label { color: #FDBA74; }
+.quick-sos-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick-sos-pill {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #DC2626;
+  color: #FFF;
+  transition: opacity 0.15s ease;
+}
+.quick-sos-pill:hover { opacity: 0.9; }
+.quick-sos-pill.alt { background: #0369A1; }
+.quick-sos-pill.monitor { background: #0F766E; }
+@media (max-width: 760px) {
+  .quick-sos-strip { margin: 8px 10px 0; padding: 8px 10px; }
+}
