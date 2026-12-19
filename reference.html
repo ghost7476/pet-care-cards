@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>毒物紅綠燈速查與看診前 SOAP 病史卡｜Pet Care Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0369A1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .ref-wrap { max-width: 960px; margin: 18px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
+    .ref-section { background: var(--bg-card); border-radius: 16px; border: 1.5px solid #DCE3EA; padding: 18px 20px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+    html.dark-mode .ref-section { background: #1E293B; border-color: #334155; }
+    .ref-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; color: var(--text-main); }
+    .ref-sub { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; }
+    .tox-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tox-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tox-table th, .tox-table td { text-align: left; padding: 8px 10px; border-bottom: 1px dashed #CBD5E1; vertical-align: top; }
+    .tox-table th { background: #F8FAFC; font-weight: 800; }
+    html.dark-mode .tox-table th { background: #0F172A; }
+    .soap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 700px) { .soap-grid { grid-template-columns: 1fr; } }
+    .soap-field { display: flex; flex-direction: column; gap: 4px; }
+    .soap-field label { font-size: 12.5px; font-weight: 800; color: var(--text-main); }
+    .soap-field input, .soap-field select, .soap-field textarea {
+      font-family: inherit; font-size: 13px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #CBD5E1; background: var(--bg-card); color: var(--text-main);
+    }
+    html.dark-mode .soap-field input, html.dark-mode .soap-field select, html.dark-mode .soap-field textarea {
+      background: #0F172A; border-color: #475569;
+    }
+    .soap-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .soap-preview { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--note-bg); font-size: 12.5px; white-space: pre-wrap; font-family: inherit; border: 1px solid #CBD5E1; }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="速查工具列">
+    <div class="toolbar-inner">
+      <div class="level-tabs">
+        <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
+        <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
+        <a class="nav-link-btn health-link" href="health.html">🩺 疾病與中毒</a>
+        <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
+        <a class="nav-link-btn ref-link active-page" href="reference.html">📋 毒物與病史卡</a>
+      </div>
+      <div class="toolbar-actions"></div>
+    </div>
+  </nav>
+
+  <main class="ref-wrap">
+    <!-- Section 1: Quick Toxicology Lookup -->
+    <section class="ref-section">
+      <h1 class="ref-title">☠️ 跨物種急／慢性毒物與禁忌紅綠燈速查</h1>
+      <p class="ref-sub">輸入食物、植物、居家用品或物種（如：百合、精油、鐵氟龍、巧克力、抗生素）快速查詢風險等級。</p>
+      <div class="tox-controls">
+        <input id="toxSearch" class="search-input" style="min-width:260px;" type="search" placeholder="搜尋毒物、食物、物種..." />
+        <select id="toxLevel" class="nav-select">
+          <option value="ALL">全部風險級別</option>
+          <option value="acute">🔴 急性劇毒</option>
+          <option value="chronic">🟠 慢性中毒／累積傷害</option>
+          <option value="caution">🟡 結構／消化禁忌</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tox-table">
+          <thead>
+            <tr>
+              <th>風險級別</th>
+              <th>物質 / 來源</th>
+              <th>高風險物種</th>
+              <th>主要機轉與症狀</th>
+            </tr>
+          </thead>
+          <tbody id="toxBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: SOAP-Ready Owner Handoff Card -->
+    <section class="ref-section">
+      <h2 class="ref-title">🩺 看診前「結構化病史回報卡（SOAP-Ready）」</h2>
+      <p class="ref-sub">在前往醫院途中填寫這份重點，一鍵複製純文字貼給獸醫院或出示給獸醫師看，30 秒讓醫生精準掌握病程！</p>
+      <div class="soap-grid">
+        <div class="soap-field">
+          <label for="sSpecies">物種 / 品種 / 年齡</label>
+          <input id="sSpecies" type="text" placeholder="例：米克斯貓、12 歲、已絕育母貓" />
+        </div>
+        <div class="soap-field">
+          <label for="sWeight">最新體重與近期變化</label>
+          <input id="sWeight" type="text" placeholder="例：4.2 kg（近兩個月掉 0.4 kg）" />
+        </div>
+        <div class="soap-field">
+          <label for="sOnset">主訴與首次發現時間</label>
+          <input id="sOnset" type="text" placeholder="例：昨晚 10 點開始拒食、吐黃水 2 次" />
+        </div>
+        <div class="soap-field">
+          <label for="sMetrics">量化數據（SRR 熟睡呼吸 / 飲水 / 排泄）</label>
+          <input id="sMetrics" type="text" placeholder="例：SRR 34 次/分、近 12 小時未排便、尿塊變大" />
+        </div>
+        <div class="soap-field" style="grid-column: 1 / -1;">
+          <label for="sExposure">疑似暴露史與現用藥物（食物 / 植物 / 精油 / 慢性病藥）</label>
+          <textarea id="sExposure" rows="2" placeholder="例：家裡昨天有人送百合花、目前固定吃心臟藥早晚各一次"></textarea>
+        </div>
+        <div class="soap-field" style="grid-column: 1 / -1;">
+          <label for="sEvidence">已準備之影音證據與想問醫師的問題</label>
+          <textarea id="sEvidence" rows="2" placeholder="例：已錄下喘氣與步態影片、拍下嘔吐物照片；想確認是否需要做 X 光或血檢"></textarea>
+        </div>
+      </div>
+      <div class="soap-actions">
+        <button id="copySoapBtn" class="tool-btn primary" type="button">📋 一鍵複製看診病史文字</button>
+        <button id="clearSoapBtn" class="tool-btn" type="button">清空重填</button>
+        <span id="copyMsg" style="font-size:12.5px;color:#0F766E;font-weight:700;"></span>
+      </div>
+      <pre id="soapPreview" class="soap-preview"></pre>
+    </section>
+  </main>
+
+  <script>
+    const TOX_DB = [
+      { level: "acute", badge: "🔴 急性劇毒", name: "百合科全株／花粉／花瓶水", species: "🐱 貓", detail: "微量即引發急性無尿型腎衰竭；18 小時內需立刻住院靜脈輸液 48h+。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "普拿疼（Acetaminophen）", species: "🐱 貓、🐶 狗", detail: "貓缺乏 UGT 肝臟酵素，半顆即可引發變性血紅素血症與急性肝壞死。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "狗用除蟲菊酯（Permethrin）", species: "🐱 貓", detail: "引發劇烈全身震顫、抽搐、高燒；多寵家庭嚴格隔離防舔。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "木糖醇（Xylitol 無糖口香糖／花生醬）", species: "🐶 狗", detail: "迅速刺激胰島素大量分泌，導致致命低血糖與急性肝壞死。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "葡萄／葡萄乾／洋蔥／大蒜／巧克力", species: "🐶 狗、🐱 貓、🐰 兔", detail: "葡萄致犬急性腎損傷；蔥蒜致溶血性貧血；巧克力可可鹼致心律不整抽搐。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "鐵氟龍（PTFE）不沾鍋過熱煙霧 / 酪梨", species: "🦜 寵物鳥", detail: "過熱塗層煙霧可讓鳥類數分鐘內急性肺水腫猝死；酪梨含 Persin 具心肌毒性。" },
+      { level: "acute", badge: "🔴 急性劇毒", name: "盤尼西林類／林可黴素等特定口服抗生素", species: "🐰 兔子、🐹 倉鼠", detail: "會殺光盲腸好菌引發致命腸毒血症，嚴禁自行餵藥！" },
+      { level: "chronic", badge: "🟠 慢性中毒", name: "室內精油／水氧機擴香／香氛蠟燭", species: "🐱 貓、🦜 鳥、🐹 鼠", detail: "霧化微粒沉降毛髮經理毛攝入，貓缺乏肝代謝酶導致慢性肝腎與呼吸道傷害。" },
+      { level: "chronic", badge: "🟠 慢性中毒", name: "二手菸／三手菸殘留", species: "🐱 貓、🐶 狗、🦜 鳥", detail: "三手菸附著毛髮經理毛吞入，大幅提高貓口腔鱗狀上皮癌與淋巴癌風險。" },
+      { level: "chronic", badge: "🟠 慢性中毒", name: "成兔長期高鈣苜蓿草飲食", species: "🐰 兔子（成兔）", detail: "兔子鈣質主要經腎臟排泄，長期過量導致尿鈣泥沙沉澱、膀胱與腎結石。" },
+      { level: "chronic", badge: "🟠 慢性中毒", name: "缺 UVB / 鈣磷比失衡 / 過量維生素 A/D", species: "🐢 烏龜、🦎 守宮", detail: "慢性引發代謝性骨病（MBD）、軟殼隆背、四肢軟弱或脂溶性維生素中毒。" },
+      { level: "chronic", badge: "🟠 慢性中毒", name: "未養水／慢性低濃度氨與亞硝酸鹽", species: "🐠 觀賞魚", detail: "長期灼傷魚鰓、免疫崩潰、反覆爛鰭白點與莫名暴斃。" },
+      { level: "caution", badge: "🟡 結構禁忌", name: "松木／雪松木屑與保暖棉花", species: "🐹 倉鼠", detail: "芳香酚類慢性傷呼吸道與肝臟；棉花易纏腳壞死與誤食腸阻塞。" }
+    ];
+
+    const toxSearch = document.getElementById("toxSearch");
+    const toxLevel = document.getElementById("toxLevel");
+    const toxBody = document.getElementById("toxBody");
+
+    function renderTox() {
+      const q = (toxSearch.value || "").trim().toLowerCase();
+      const lv = toxLevel.value;
+      const rows = TOX_DB.filter((r) => {
+        if (lv !== "ALL" && r.level !== lv) return false;
+        if (!q) return true;
+        return `${r.name} ${r.species} ${r.detail}`.toLowerCase().includes(q);
+      });
+      toxBody.innerHTML = rows.length
+        ? rows.map((r) => `<tr><td><strong>${r.badge}</strong></td><td><strong>${r.name}</strong></td><td>${r.species}</td><td>${r.detail}</td></tr>`).join("")
+        : `<tr><td colspan="4" style="text-align:center;color:#64748B;">找不到符合關鍵字的毒物資料</td></tr>`;
+    }
+    toxSearch.addEventListener("input", renderTox);
+    toxLevel.addEventListener("change", renderTox);
+    renderTox();
+
+    const fields = ["sSpecies", "sWeight", "sOnset", "sMetrics", "sExposure", "sEvidence"];
+    const soapPreview = document.getElementById("soapPreview");
+    function buildSoapText() {
+      const v = (id) => (document.getElementById(id).value || "").trim() || "（尚未填寫）";
+      return [
+        "【看診前結構化病史回報單（SOAP-Ready）】",
+        `• 物種／品種／年齡：${v("sSpecies")}`,
+        `• 體重與近期變化：${v("sWeight")}`,
+        `• 主訴與首次發現時間：${v("sOnset")}`,
+        `• 量化居家指標（SRR／飲水／排泄）：${v("sMetrics")}`,
+        `• 疑似暴露史與現用藥物：${v("sExposure")}`,
+        `• 已準備影音證據與想問醫師的問題：${v("sEvidence")}`
+      ].join("\n");
+    }
+    function updateSoap() { soapPreview.textContent = buildSoapText(); }
+    fields.forEach((id) => document.getElementById(id).addEventListener("input", updateSoap));
+    updateSoap();
+
+    document.getElementById("copySoapBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildSoapText());
+        document.getElementById("copyMsg").textContent = "✅ 已複製到剪貼簿！可直接貼給醫院或存成備忘錄";
+        setTimeout(() => (document.getElementById("copyMsg").textContent = ""), 3500);
+      } catch {
+        alert("瀏覽器未授權剪貼簿，請直接選取下方預覽文字複製。");
+      }
+    });
+    document.getElementById("clearSoapBtn").addEventListener("click", () => {
+      fields.forEach((id) => (document.getElementById(id).value = ""));
+      updateSoap();
+    });
+  </script>
+  <script src="site_ux.js?v=20261219-1"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>突發狀況與高齡情境拆解｜Pet Care Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <style>
+    .scenario-stage { max-width: 900px; margin: 18px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+    .scenario-card { background: var(--bg-card); border-radius: 16px; border: 1.5px solid #DCE3EA; padding: 18px 20px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+    html.dark-mode .scenario-card { background: #1E293B; border-color: #334155; }
+    .scenario-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .scenario-badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .scenario-title { font-size: 17px; font-weight: 900; color: var(--text-main); }
+    .scenario-quote { background: var(--note-bg); border-left: 4px solid #0F766E; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--text-main); margin-bottom: 12px; }
+    .bang-btn { border: 1.5px solid #D97706; background: #FFFBEB; color: #B45309; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    .bang-btn:hover { background: #F59E0B; color: #FFF; }
+    .scenario-analysis { margin-top: 12px; padding: 14px; border-radius: 12px; background: #F8FAFC; border: 1.5px dashed #CBD5E1; display: none; }
+    html.dark-mode .scenario-analysis { background: #0F172A; border-color: #475569; }
+    .scenario-analysis.open { display: block; }
+    .scenario-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .direct-pill { text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #0F766E; color: #FFF; }
+    .direct-pill.clinical { background: #1D4ED8; }
+    .direct-pill.visual { background: #7C3AED; }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="突發情境工具列">
+    <div class="toolbar-inner">
+      <div class="level-tabs">
+        <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
+        <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
+        <a class="nav-link-btn health-link" href="health.html">🩺 疾病與中毒</a>
+        <a class="nav-link-btn active-page" href="scenarios.html">🚨 突發情境</a>
+        <a class="nav-link-btn ref-link" href="reference.html">📋 毒物與病史卡</a>
+      </div>
+      <div class="toolbar-actions"></div>
+    </div>
+  </nav>
+
+  <main class="scenario-stage">
+    <article class="scenario-card">
+      <div class="scenario-head">
+        <span class="scenario-badge">🐱 貓・急性中毒急診</span>
+        <h2 class="scenario-title">場景 1：家裡收到一束百合花，貓咪剛剛把鼻頭湊過去沾到一點花粉並舔掉了！</h2>
+      </div>
+      <div class="scenario-quote">
+        「牠沒有吃花瓣，只是鼻子沾到黃黃的花粉舔了兩下，現在看起來還很活潑，應該明天再觀察就好吧？」
+      </div>
+      <button class="bang-btn" type="button" onclick="this.nextElementSibling.classList.toggle('open')">！ 點擊展開專業拆解與處置步驟</button>
+      <div class="scenario-analysis">
+        <p><strong>🔴 判定：最高等級急診（不可等明天！）</strong></p>
+        <p style="margin-top:6px;">百合科植物全株、花粉甚至花瓶水對貓皆具劇烈腎毒性，舔進微量花粉即可引發不可逆的急性無尿型腎衰竭。<strong>黃金輸液搶救期在 18 小時內</strong>，拖到出現嘔吐嗜睡時腎小管往往已嚴重壞死。</p>
+        <p style="margin-top:6px;"><strong>✅ 立刻行動：</strong>① 立刻用溫水洗淨貓咪臉部與毛髮上的殘留花粉 ② 拍下花束照片確認品種 ③ <strong>切勿自行灌鹽水催吐</strong>，立刻前往 24 小時動物醫院評估住院靜脈輸液 48 小時。</p>
+        <div class="scenario-links">
+          <a class="direct-pill" href="health.html#CAT/CAT-H05">→ 看毒物心智圖</a>
+          <a class="direct-pill visual" href="health.html#CAT/CAT-H05?tab=matrix">📊 毒物器官傷害矩陣</a>
+          <a class="direct-pill clinical" href="health.html#CAT/CAT-H05?tab=clinical">🩺 臨床參考與看診必問</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="scenario-card">
+      <div class="scenario-head">
+        <span class="scenario-badge">🐰 兔・黃金 12 小時急症</span>
+        <h2 class="scenario-title">場景 2：兔子整個晚上縮在角落大聲喀喀磨牙，連最愛的果乾都撇頭不吃！</h2>
+      </div>
+      <div class="scenario-quote">
+        「我看牠便盆裡只有幾顆特別小的便便，家裡剛好有買草粉，我要不要現在先幫牠灌一管草粉？」
+      </div>
+      <button class="bang-btn" type="button" onclick="this.nextElementSibling.classList.toggle('open')">！ 點擊展開專業拆解與處置步驟</button>
+      <div class="scenario-analysis">
+        <p><strong>🔴 判定：高度懷疑腸胃停滯（GI Stasis）或急性胃阻塞——請當日送特寵醫院！</strong></p>
+        <p style="margin-top:6px;">獨處時大聲喀喀磨牙＋拒食最愛零食＋便便變小停便，是兔子強烈腹痛的紅旗訊號。<strong>⚠️ 未經特寵獸醫觸診與 X 光排除「急性胃出口阻塞（Bloat）」前，禁止自行硬灌草粉！</strong>若是阻塞狀態強行灌食，反而可能導致胃破裂致死。</p>
+        <p style="margin-top:6px;"><strong>✅ 立刻行動：</strong>① 摸摸耳朵是否冰冷（若冰冷先溫和保溫） ② 記下最後吃草與排便時間 ③ 立刻聯繫非犬貓特寵專科醫院。</p>
+        <div class="scenario-links">
+          <a class="direct-pill" href="health.html#RAB/RAB-H01">→ 看腸胃停滯圖卡</a>
+          <a class="direct-pill visual" href="health.html#RAB/RAB-H01?tab=timeline">⏱ 黃金 12 小時病程軸</a>
+          <a class="direct-pill clinical" href="health.html#RAB/RAB-H01?tab=clinical">🩺 特寵臨床參考</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="scenario-card">
+      <div class="scenario-head">
+        <span class="scenario-badge">🐱 貓・忍痛訊號誤判</span>
+        <h2 class="scenario-title">場景 3：12 歲老貓最近都不跳沙發、躲在床底呼嚕，背上的毛還結塊了</h2>
+      </div>
+      <div class="scenario-quote">
+        「牠在床底還有在呼嚕，應該只是年紀大愛睡覺吧？不過這兩天臉看起來皺皺的、耳朵往外壓…」
+      </div>
+      <button class="bang-btn" type="button" onclick="this.nextElementSibling.classList.toggle('open')">！ 點擊展開專業拆解與處置步驟</button>
+      <div class="scenario-analysis">
+        <p><strong>🟠 判定：高齡退化性關節炎或內科疼痛警訊！</strong></p>
+        <p style="margin-top:6px;">呼嚕聲具有自我鎮痛作用，生病的貓也會呼嚕！不跳高＋背毛打結（彎腰轉身理毛會痛）＋耳朵外翻瞇眼（符合 FGS 疼痛表情），代表牠正在承受明顯疼痛。</p>
+        <p style="margin-top:6px;"><strong>✅ 立刻行動：</strong>① 先正面平視拍下 10 秒臉部影片（貓到醫院會因緊張隱藏疼痛） ② 預約門診評估關節、血壓與腎臟 SDMA ③ 家裡增設低入口砂盆與沙發踏板。</p>
+        <div class="scenario-links">
+          <a class="direct-pill" href="behavior.html#CAT/CAT-B02">→ 看呼嚕與忍痛圖卡</a>
+          <a class="direct-pill visual" href="behavior.html#CAT/CAT-B02?tab=scale">🎚 FGS 疼痛表情分級尺</a>
+          <a class="direct-pill clinical" href="behavior.html#CAT/CAT-B02?tab=clinical">🩺 臨床止痛與醫病討論</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="site_ux.js?v=20261219-1"></script>
+</body>
+</html>

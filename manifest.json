@@ -1,0 +1,25 @@
+{
+  "name": "寵物全齡照護、行為解讀與臨床健康圖鑑",
+  "short_name": "寵物照護圖鑑",
+  "description": "涵蓋犬、貓、兔、鼠、鳥、龜、守宮、魚等 8 大常見寵物的全齡照護、忍痛訊號、急慢性中毒與臨床醫病溝通心智圖卡 PWA。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0F766E",
+  "background_color": "#EEF2F5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
