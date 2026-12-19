@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build outputs (reserved for future web/app setup)
+node_modules/
+dist/
+build/
+.next/
+.cache/
+*.log
