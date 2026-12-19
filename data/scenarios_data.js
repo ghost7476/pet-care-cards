@@ -240,3 +240,88 @@ window.SCENARIO_CARDS = [
     ]
   }
 ];
+
+
+// Phase 3+ Exotic Species Emergency Scenarios (天竺鼠、蜜袋鼯、刺蝟、角蛙)
+window.SCENARIO_CARDS.push(
+  {
+    id: "SC-GNP-01",
+    species: "GNP",
+    badge: "🦫 天竺鼠・缺維 C 壞血病急症",
+    urgency: "red",
+    title: "天竺鼠最近突然不吹口哨、不吃草、後腳拖在地上走不動、一摸腳踝就哀鳴！",
+    quote: "「我平常都有把維生素 C 滴劑加在水瓶裡，怎麼還會這樣？是不是從小窩摔傷腳了？」",
+    verdict: "🔴 判定：高度懷疑重度「維生素 C 缺乏症（壞血病）」合併腸胃停滯——當日送特寵！",
+    summary: "維生素 C 滴在水瓶裡照光幾小時就會氧化失效，加上天竺鼠體內無法自行合成維 C，缺乏 2 週即可爆發關節腫痛與後肢假性癱瘓，且拒食超過 8–12 小時會同步誘發致命腸胃停滯！",
+    steps: [
+      "① 記下最後吃草排便時間與近期體重，立刻聯繫非犬貓特寵專科醫院。",
+      "② 鋪厚軟墊防壓、保持 20–24°C 舒適涼爽防中暑，未照 X 光排除鼓脹阻塞前勿硬灌草粉。",
+      "③ 康復後永遠改以「每天直接吃新鮮甜椒／深綠葉菜或密封維 C 錠」補充，絕不再只滴水瓶！"
+    ],
+    links: [
+      { label: "→ 看缺維 C 與停滯專卡", url: "health.html#GNP/GNP-H01", kind: "card" },
+      { label: "🎚 壞血病進展光譜尺", url: "health.html#GNP/GNP-H01?tab=scale", kind: "visual" },
+      { label: "🩺 特寵臨床參考", url: "health.html#GNP/GNP-H01?tab=clinical", kind: "clinical" }
+    ]
+  },
+  {
+    id: "SC-SGL-01",
+    species: "SGL",
+    badge: "🐿️ 蜜袋鼯・低血鈣癱瘓急症",
+    urgency: "red",
+    title: "蜜袋鼯這幾天爬籠子一直滑下來，今晚竟然兩隻後腿拖著走、抓不住睡袋！",
+    quote: "「牠平常最愛吃蘋果、香蕉跟麵包蟲，我每天都餵很飽啊，是不是不小心扭到腳？」",
+    verdict: "🔴 判定：極高度懷疑「低血鈣後肢癱瘓（MBD / NSHP）」——立刻改低矮軟箱火速送特寵！",
+    summary: "純水果＋大量麵包蟲是極端「高磷低鈣」飲食，會迫使身體瘋狂從脊椎與大腿骨抽鈣，導致骨質疏鬆壓迫神經甚至病理性骨折！繼續餵麵包蟲只會瞬間惡化至低血鈣抽搐死亡。",
+    steps: [
+      "① 立刻把蜜袋鼯移出高挑鐵絲籠！改放入「低矮平坦軟休養箱」防止脆骨再次爬高摔落骨折。",
+      "② 立刻停止餵麵包蟲與純水果餐，把過去數月的詳細飲食清單拍下來帶給特寵獸醫。",
+      "③ 儘速送特寵照全身 X 光、接受鈣劑與止痛處置，並永久改用鈣磷比 2:1 的科學食譜（如 BML / HPW）。"
+    ],
+    links: [
+      { label: "→ 看蜜袋鼯 MBD 癱瘓專卡", url: "health.html#SGL/SGL-H01", kind: "card" },
+      { label: "📊 飲食鈣磷地雷矩陣", url: "health.html#SGL/SGL-H01?tab=matrix", kind: "visual" },
+      { label: "🩺 特寵臨床參考", url: "health.html#SGL/SGL-H01?tab=clinical", kind: "clinical" }
+    ]
+  },
+  {
+    id: "SC-HDG-01",
+    species: "HDG",
+    badge: "🦔 刺蝟・寒流低溫休克急診",
+    urgency: "red",
+    title: "寒流隔天早上，刺蝟縮成一團肚子冰冷、走路搖晃像喝醉、叫不太醒！",
+    quote: "「書上說刺蝟冬天會冬眠，還是網路說刺蝟走路搖晃就是絕症 WHS 沒救了？」",
+    verdict: "🔴 判定：致命「冬眠試圖（低溫休克）」急症——立刻貼身緩慢回溫，絕非安全冬眠！",
+    summary: "寵物非洲迷你刺蝟來自熱帶，室溫低於 22°C 會陷入致命低溫昏睡休克，數小時內即可器官衰竭奪命！這也常被誤判成絕症 WHS，其實立刻正確回溫就能救回一命！",
+    steps: [
+      "① 立刻將刺蝟貼在自己溫暖皮膚／衣服內側「極緩慢回溫 30–60 分鐘」（絕不可用吹風機高溫熱風猛吹！）。",
+      "② 甦醒後提供微溫清水與軟食防低血糖，立刻檢修並永久配置「無光陶瓷加熱燈＋溫控器（維持 24–28°C）」。",
+      "③ 若回溫至 26°C 後依然持續搖晃不穩，儘速送特寵排除中耳炎、低血糖或真正的 WHS。"
+    ],
+    links: [
+      { label: "→ 看低溫與 WHS 專卡", url: "health.html#HDG/HDG-H01", kind: "card" },
+      { label: "🎚 刺蝟溫度紅綠燈尺", url: "health.html#HDG/HDG-H01?tab=scale", kind: "visual" },
+      { label: "🩺 特寵臨床參考", url: "health.html#HDG/HDG-H01?tab=clinical", kind: "clinical" }
+    ]
+  },
+  {
+    id: "SC-FRG-01",
+    species: "FRG",
+    badge: "🐸 角蛙・紅腿敗血與水腫急診",
+    urgency: "red",
+    title: "從透明盒底看到角蛙大腿內側鮮紅充血，整個身體還像透明水球一樣腫大不消！",
+    quote: "「我上週才用洗碗精洗過盒子裝自來水，肚子水腫是不是拿針戳個洞把水放出來就好？」",
+    verdict: "🔴 判定：高度懷疑「紅腿病（敗血症）」＋水質化學中毒水腫——絕勿戳破，立刻換除氯水衝兩棲醫！",
+    summary: "洗碗精殘留、未除氯自來水與排泄物氨氣會直接穿透角蛙無角質的皮膚造成中毒灼傷，讓細菌入侵引發高致命率的紅腿敗血症與腎衰水腫！自行拿針戳破更會直接致死。",
+    steps: [
+      "① 戴上「沾濕除氯水的無粉手套」，立刻把角蛙移至全新用清水（零洗劑）洗淨、鋪濕除氯紙巾的透氣盒。",
+      "② 絕對不可自行拿針戳破水腫，也不可再接觸任何未除氯自來水或肥皂！",
+      "③ 保持 24–26°C 防震火速送兩棲爬蟲專科獸醫進行林格氏液等滲浴與安全抗生素治療。"
+    ],
+    links: [
+      { label: "→ 看角蛙紅腿水腫專卡", url: "health.html#FRG/FRG-H01", kind: "card" },
+      { label: "📊 五大外觀急症速判表", url: "health.html#FRG/FRG-H01?tab=matrix", kind: "visual" },
+      { label: "🩺 兩棲臨床參考", url: "health.html#FRG/FRG-H01?tab=clinical", kind: "clinical" }
+    ]
+  }
+);

@@ -645,3 +645,206 @@ Object.assign(window.PET_CLINICAL, {
     references: ["LafeberVet — Cloacal Prolapse & Dystocia in Leopard Geckos", "Mader's Reptile Medicine and Surgery"]
   }
 });
+
+
+// Phase 3+ Exotic Species Clinical Overlay — 天竺鼠、蜜袋鼯、刺蝟、角蛙（8 組臨床參考與醫病溝通）
+Object.assign(window.PET_CLINICAL, {
+  "GNP-H01": {
+    title: "天竺鼠維生素 C 缺乏症（壞血病）與腸胃停滯特寵臨床參考",
+    staging: "天竺鼠需每日外源維生素 C（維持量 10–30 mg/kg/day；壞血病治療期由獸醫評估高劑量補充）",
+    homeMetrics: "每日體重（精確至 5g）、最後吃草與排便時間、平日補充維 C 來源（是否僅靠飼料／水瓶）、有無關節腫痛拖行",
+    ddx: ["維生素 C 缺乏症 (Hypovitaminosis C / Scurvy)", "腸胃道停滯 (GI Stasis) 或急性胃鼓脹 (Bloat)", "臼齒牙橋咬合不正 (Malocclusion)", "脊椎／關節外傷（常見於誤用跑輪或摔落）", "敗血性關節炎"],
+    workup: [
+      { test: "腹腔與四肢 X 光＋口腔耳鏡檢查", purpose: "排除急性胃腸鼓脹／阻塞、檢查關節骨骺變化（壞血病特徵）並排查下排臼齒是否形成牙橋壓住舌頭" },
+      { test: "理學觸診與體溫量測", purpose: "評估脫水、低體溫休克風險與腹部鼓氣張力" }
+    ],
+    treatments: [
+      { phase: "壞血病急救與逆轉", detail: "由特寵醫師給予安全劑量之注射或口服維生素 C、天竺鼠安全止痛藥（如 Meloxicam）與軟墊防壓，多數 1–2 週顯著改善。" },
+      { phase: "停滯與牙橋處置", detail: "排除急性阻塞後給予皮下輸液、促蠕動支持與草粉灌食；若確診臼齒牙橋則於氣體麻醉下安全修磨。" }
+    ],
+    vetDiscussion: [
+      "X 光看目前有急性胃鼓脹或關節骨骼異常嗎？口腔裡臼齒有沒有長出牙橋？",
+      "治療期間建議每天直接口服多少毫克的維生素 C，康復後日常維持量是多少？",
+      "回家輔助灌食草粉的頻率與單次安全量為何？若幾小時沒排便需立刻回診？"
+    ],
+    contraindications: [
+      "嚴禁口服盤尼西林類／林可黴素／克林黴素等對天竺鼠盲腸具致命毒性之抗生素",
+      "未照 X 光排除急性胃鼓脹／阻塞前，切忌自行硬灌草粉"
+    ],
+    references: ["LafeberVet — Hypovitaminosis C & GI Stasis in Guinea Pigs", "BSAVA Manual of Rodents and Ferrets"]
+  },
+
+  "GNP-H02": {
+    title: "天竺鼠肺炎、膀胱結石與腳底炎特寵臨床參考",
+    staging: "呼吸道分泌物進展至肺炎極快｜膀胱結石（多為碳酸鈣／草酸鈣）極易阻塞細小尿道屬外科急症",
+    homeMetrics: "排尿哀鳴與血尿照片、呼吸囉音影片、是否與兔子同住、墊料材質與腳底紅腫照片",
+    ddx: ["細菌性肺炎（Bordetella bronchiseptica / Streptococcus）", "膀胱或尿道鈣結石 (Urolithiasis)", "細菌性膀胱炎", "腳底炎 (Pododermatitis / Bumblefoot)", "未絕育母鼠卵巢囊腫"],
+    workup: [
+      { test: "胸腹腔 X 光（必查！）", purpose: "同時評估肺部浸潤（肺炎）與膀胱／尿道高密度鈣結石（天竺鼠結石在 X 光下極為清晰）" },
+      { test: "尿檢與必要時細菌培養", purpose: "確認血尿與感染並挑選對天竺鼠盲腸安全之有效抗生素" }
+    ],
+    treatments: [
+      { phase: "肺炎與結石處置", detail: "肺炎需氧氣／霧化支持＋天竺鼠安全抗生素（如 Enrofloxacin / TMS）；實質膀胱結石多需特寵外科取出並同步調整低鈣飲食與水分。" },
+      { phase: "腳底炎分級護理", detail: "依潰瘍深度給予止痛、安全抗生素、局部軟敷料包紮與全面改鋪乾爽厚搖粒絨墊。" }
+    ],
+    vetDiscussion: [
+      "X 光看到的是膀胱結石還是尿砂？位置有沒有卡在尿道需要緊急手術？",
+      "這次針對肺炎開立的抗生素確定對天竺鼠腸胃安全嗎？需要搭配益生菌或霧化嗎？",
+      "如果母鼠腰側對稱禿毛，建議順便掃個腹超確認有沒有卵巢囊腫嗎？"
+    ],
+    contraindications: [
+      "嚴禁將天竺鼠與兔子合養（兔子常無症狀帶原對天竺鼠致命的博德氏菌）",
+      "絕對禁止使用 Penicillins / Amoxicillin / Clindamycin 等危險口服抗生素"
+    ],
+    references: ["BSAVA Manual of Rodents and Ferrets — Guinea Pigs", "Merck Veterinary Manual — Diseases of Guinea Pigs"]
+  },
+
+  "SGL-H01": {
+    title: "蜜袋鼯低血鈣後肢癱瘓（MBD / NSHP）特寵臨床參考",
+    staging: "營養性繼發副甲狀腺機能亢進（NSHP）：早期爬慢滑落 → 中期後肢無力拖行 → 重度抽搐／脊椎與長骨病理性骨折",
+    homeMetrics: "過去 3–6 個月詳細每日飲食清單（水果、蟲類、是否用科學食譜）、發作時間、活動影片與體重",
+    ddx: ["營養性低血鈣代謝性骨病 (MBD / NSHP)", "高處墜落外傷性脊椎骨折", "低血糖休克", "腦炎／神經感染"],
+    workup: [
+      { test: "全身高解析度 X 光", purpose: "評估長骨與脊椎骨密度（骨皮質變薄）、排查是否有隱性病理性骨折或脊椎壓迫" },
+      { test: "血檢離子鈣（iCa）與磷（P）", purpose: "確認急性低血鈣危象程度，指導鈣劑注射與口服劑量" }
+    ],
+    treatments: [
+      { phase: "急診穩定與限動", detail: "注射／口服鈣劑矯正低血鈣、安全止痛，並立刻移入「低矮平坦軟休養箱」嚴格禁止攀爬數週防再骨折。" },
+      { phase: "飲食徹底重建", detail: "永久戒除純水果與高磷麵包蟲，嚴格轉為鈣磷比 ~2:1 之國際驗證科學食譜（BML / HPW / TPG）。" }
+    ],
+    vetDiscussion: [
+      "X 光看目前骨密度流失嚴重嗎？脊椎或大腿骨有沒有已經骨折的地方？",
+      "休養期低矮平坦箱要維持幾週？口服鈣劑與止痛藥的餵食節奏怎麼配合？",
+      "醫師最推薦我們家之後長期採用哪一套科學食譜（如 BML / HPW）來避免復發？"
+    ],
+    contraindications: [
+      "治療期間絕不可放回高挑鐵絲籠攀爬（脆骨極易再次骨折導致永久癱瘓！）",
+      "不可再餵食高磷麵包蟲與單一水果餐"
+    ],
+    references: ["LafeberVet — Nutritional Osteodystrophy (MBD) in Sugar Gliders", "BSAVA Manual of Exotic Pets — Sugar Gliders"]
+  },
+
+  "SGL-H02": {
+    title: "蜜袋鼯牙周膿包、自殘與腸胃脫水特寵臨床參考",
+    staging: "自殘（咬尾／咬生殖器）與嚴重水瀉脫水皆屬當日急症；首重戴防咬頭套＋排查底層疼痛",
+    homeMetrics: "發現臉腫／自殘／水瀉時間、體重、是否單獨飼養、有無絕育、新鮮糞便樣本",
+    ddx: ["牙周炎與牙根骨髓炎膿包 (Lumpy Jaw)", "疼痛或孤單壓力所致自殘症候群", "賈第鞭毛蟲／球蟲／細菌性腸炎", "公蜜泄殖腔／陰莖脫出", "生鏽籠具重金屬中毒"],
+    workup: [
+      { test: "麻醉下口腔檢查＋頭顱 X 光", purpose: "評估臉頰膿包對應之病變牙根與下顎骨侵蝕範圍" },
+      { test: "新鮮糞便抹片／浮游法＋尿檢", purpose: "排查賈第鞭毛蟲與下泌尿道感染（常見誘發公蜜自殘的隱藏疼痛源！）" }
+    ],
+    treatments: [
+      { phase: "自殘與脫出急診", detail: "清創止痛消炎、配戴特寵客製防咬頭套（E-collar），若為未絕育公蜜反覆自殘生殖器，穩定後強烈建議絕育。" },
+      { phase: "膿包與腸炎處置", detail: "牙根膿包須切開引流／拔牙＋安全抗生素；水瀉須溫熱皮下輸液防低血糖休克並依糞檢驅蟲。" }
+    ],
+    vetDiscussion: [
+      "這次自殘／狂舔有沒有先排查泌尿道感染、寄生蟲或牙痛等生理疼痛源？",
+      "臉頰膿包需要做牙科 X 光與清創拔牙嗎？術後軟食該怎麼準備？",
+      "如果公蜜已經出現發情焦慮自殘，穩定後建議安排絕育嗎？"
+    ],
+    contraindications: [
+      "絕不可自己擠破臉頰膿包或塗抹人用藥膏（舔食中毒）",
+      "嚴禁餵食葡萄、洋蔥、大蒜、巧克力、酪梨與使用易抽絲舊毛巾睡袋"
+    ],
+    references: ["LafeberVet — Sugar Glider Self-Mutilation & Dental Disease", "Merck Veterinary Manual — Sugar Gliders"]
+  },
+
+  "HDG-H01": {
+    title: "刺蝟低溫休克（冬眠試圖）與搖晃症（WHS）特寵臨床參考",
+    staging: "突發低溫搖晃先當「冬眠試圖」急救回溫｜WHS 須以臨床排除法鑑別所有可治神經／耳部病因",
+    homeMetrics: "發病當下箱內實測溫度、肚子摸起來是否冰冷、步態搖晃影片、持續天數與體重變化",
+    ddx: ["低溫休克（冬眠試圖，室溫 < 22°C）", "搖晃刺蝟症候群 (WHS，進行性脫髓鞘神經病變)", "細菌性中耳／內耳炎", "脊椎腫瘤／椎間盤壓迫或關節炎", "低血糖／脂肪肝／腳趾纏毛劇痛"],
+    workup: [
+      { test: "完整理學與神經學檢查＋耳鏡（常需短暫氣體麻醉！）", purpose: "刺蝟遇檢常捲成刺球，安全短暫氣麻能徹底檢查耳道、口腔、腳趾與神經反射" },
+      { test: "血檢（血糖／肝腎）與必要時 X 光", purpose: "排除脂肪肝、低血糖、關節炎、骨骼腫瘤或中耳鼓泡病變" }
+    ],
+    treatments: [
+      { phase: "冬眠試圖急救", detail: "30–60 分鐘極緩慢回溫、溫熱皮下輸液矯正低血糖與脫水，並永久改善 24–28°C 無光陶瓷燈恆溫系統。" },
+      { phase: "WHS 支持與安寧", detail: "排除可治病因後，專注全平面防摔改造、止痛抗發炎支持、溫熱軟食與生活品質管理。" }
+    ],
+    vetDiscussion: [
+      "這次步態搖晃在氣麻檢查與排除低溫後，有沒有中耳炎、關節炎或腫瘤的可能？",
+      "目前血檢看血糖與肝指數正常嗎？需要補液或支持治療嗎？",
+      "如果最終高度懷疑是 WHS，居家無障礙改造與止痛保養建議怎麼規劃？"
+    ],
+    contraindications: [
+      "低溫僵硬絕不可用吹風機高溫猛吹或直接泡熱水（恐致末梢血管驟擴休克死亡）"
+    ],
+    references: ["LafeberVet — Wobbly Hedgehog Syndrome & Torpor", "BSAVA Manual of Exotic Pets — African Pygmy Hedgehogs"]
+  },
+
+  "HDG-H02": {
+    title: "刺蝟蟎蟲皮膚病、高發口腔／子宮腫瘤與脂肪肝特寵臨床參考",
+    staging: "3 歲以上刺蝟腫瘤盛行率極高（尤以口腔鱗狀上皮癌與母刺子宮腫瘤為大宗）；早發現早評估手術最關鍵",
+    homeMetrics: "體重曲線、能否完整捲球（胖瘦指標）、掉刺起屑部位照片、有無血尿或吃飼料掉渣",
+    ddx: ["外寄生蟲蟎蟲 (Caparinia tripilis)／皮黴菌", "口腔鱗狀上皮癌／牙周炎", "未絕育母刺子宮內膜息肉／腺癌", "肥胖性脂肪肝 (Hepatic Lipidosis)", "腳趾細線纏繞壞死"],
+    workup: [
+      { test: "皮膚刮片顯微鏡檢", purpose: "確診蟎蟲或黴菌孢子，給予精準安全驅蟲劑量" },
+      { test: "氣麻下口腔檢查＋腹腔超音波／血檢", purpose: "高齡刺蝟血尿或拒食必查！快速偵測子宮腫瘤、口腔腫塊與肝指數異常" }
+    ],
+    treatments: [
+      { phase: "蟎蟲與脂肪肝管理", detail: "特寵精算刺蝟安全驅蟲滴劑（如 Selamectin）＋環境徹底換洗；脂肪肝須積極營養支持與長期低脂控體重。" },
+      { phase: "腫瘤早期手術或緩和", detail: "子宮腫瘤早期摘除（OHE）預後佳；口腔腫瘤依侵犯範圍評估切除或積極止痛與溫軟泥安寧照護。" }
+    ],
+    vetDiscussion: [
+      "皮膚刮片確認是蟎蟲還是黴菌？點完滴劑後多久需要再補點第二次斷根？",
+      "老母刺血尿做腹超看到子宮腫瘤嗎？目前體況適合安排摘除手術嗎？",
+      "目前體重會不會過胖有脂肪肝風險？主食脂肪百分比建議控制在幾 % 以下？"
+    ],
+    contraindications: [
+      "嚴禁自行使用犬貓除蚤滴劑（如 Permethrin / Fipronil）或精油洗劑",
+      "勿將麵包蟲／大麥蟲當主食（高脂高磷致脂肪肝與缺鈣）"
+    ],
+    references: ["LafeberVet — Neoplasia, Mites & Hepatic Lipidosis in Hedgehogs", "Merck Veterinary Manual — Hedgehogs"]
+  },
+
+  "FRG-H01": {
+    title: "角蛙紅腿病（敗血症）、全身水腫與脫肛兩棲臨床參考",
+    staging: "紅腿病與全身水腫均屬高致命兩棲急症；90% 源自水質氨毒／餘氯與溫度失衡，須醫療＋環境同步修正",
+    homeMetrics: "箱底大腿內側紅斑照片、水腫天數與排尿後是否消退、使用水源（是否除氯）、實測溫度與最後排便日期",
+    ddx: ["細菌性敗血症（紅腿病：Aeromonas / Pseudomonas 等）", "腎衰竭／淋巴心衰竭致全身水腫 (Edema)", "水質氨毒／餘氯／清潔劑經皮中毒", "壺菌感染 (Chytridiomycosis)", "泄殖腔脫肛或吐胃"],
+    workup: [
+      { test: "皮膚黏液抹片／細菌培養＋水質檢測", purpose: "鑑別細菌性敗血與壺菌，挑選兩棲安全抗生素與藥浴方案" },
+      { test: "體腔液體評估／X 光（針對水腫與便秘）", purpose: "區分腹水性質、評估有無吞土腸阻塞壓迫導致脫肛" }
+    ],
+    treatments: [
+      { phase: "紅腿與水腫急診", detail: "潔淨除氯／兩棲等滲林格氏液（Amphibian Ringer's）藥浴穩定滲透壓，搭配兩棲獸醫精算之注射或外浴抗生素。" },
+      { phase: "脫肛處置", detail: "無菌高滲液消腫後溫和復位並暫時縫合固定，同時排查並排除腸阻塞或寄生蟲誘因。" }
+    ],
+    vetDiscussion: [
+      "目前大腿發紅與水腫評估是細菌性紅腿病、腎臟問題還是水質中毒？",
+      "回家照護需要使用哪種除氯水源或兩棲林格氏液泡澡？藥浴濃度與時間怎麼抓？",
+      "脫肛復位後需要禁食幾天？之後餵食與底材該怎麼調整避免復發？"
+    ],
+    contraindications: [
+      "嚴禁自行拿針戳破角蛙水腫（必致感染休克死亡！）",
+      "嚴禁使用含洗碗精／肥皂的盒子、未除氯自來水或徒手（未戴無粉濕手套）接觸病蛙"
+    ],
+    references: ["LafeberVet — Red-Leg Syndrome & Edema in Amphibians", "Wright & Whitaker — Amphibian Medicine and Captive Husbandry"]
+  },
+
+  "FRG-H02": {
+    title: "角蛙腸阻塞、缺鈣 MBD 軟下巴與角膜脂質沉積臨床參考",
+    staging: "吞土阻塞久拖易致腸壞死或脫肛｜MBD 軟下巴早期補鈣可穩住｜角膜眼霧多與高脂肥胖相關",
+    homeMetrics: "使用底材種類（生化棉 vs 椰土）、最後一次正常排便日期、主食種類（有無常餵乳鼠／大麥蟲）與沾粉頻率",
+    ddx: ["誤食底材腸阻塞 (Impaction)", "代謝性骨病 (MBD / 軟下巴微笑嘴)", "角膜脂質沉積症 (Corneal Lipidosis) 與脂肪肝", "慢性皮膚化學刺激／餘氯中毒"],
+    workup: [
+      { test: "兩棲 X 光（排查底材阻塞與骨密度）", purpose: "確認消化道內是否有積沙石頭阻塞，並評估上下顎與四肢骨質脫鈣程度" },
+      { test: "眼科檢查與體況評估", purpose: "區分角膜白霧是高脂飲食脂質沉積還是外傷性角膜潰瘍" }
+    ],
+    treatments: [
+      { phase: "阻塞處置", detail: "輕度便秘可於獸醫指導下以 27–28°C 除氯溫淺水浴誘導排便；嚴重硬石阻塞則須由兩棲爬蟲獸醫評估內視鏡或外科處理。" },
+      { phase: "MBD 與眼霧管理", detail: "立即停止單一高磷活餌與高脂乳鼠，改餵均衡角蛙專用糧＋規律沾鈣／維生素並拉長成蛙餵食間隔至 7–14 天減重。" }
+    ],
+    vetDiscussion: [
+      "X 光看肚子裡的硬塊是單純宿便還是吞入底材阻塞？現在適合先溫水浴觀察還是需要介入？",
+      "下巴變軟的 MBD 需要額外給予口服液態鈣嗎？以後沾鈣粉的頻率建議怎麼抓？",
+      "眼睛白霧如果是脂質沉積，戒掉乳鼠改低脂主食後有機會停止惡化嗎？"
+    ],
+    contraindications: [
+      "切勿用力按壓捏擠角蛙腹部試圖擠出大便（極易捏破脆弱內臟！）",
+      "嚴禁在飼養盒周圍使用酒精噴霧、殺蟲劑或芳香劑"
+    ],
+    references: ["LafeberVet — Pacman Frog Care & Diseases", "Merck Veterinary Manual — Diseases of Amphibians"]
+  }
+});

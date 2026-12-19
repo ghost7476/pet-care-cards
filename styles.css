@@ -1549,3 +1549,37 @@ html.dark-mode .species-row-label {
     gap: 10px;
   }
 }
+
+
+/* =========================================================
+   Phase 3+ Exotic Species Themes (GNP, SGL, HDG, FRG)
+   ========================================================= */
+.theme-GNP {
+  --theme-primary: #A16207;
+  --theme-soft: #FEFCE8;
+  --theme-border: #FDE047;
+  --theme-hl: rgba(161, 98, 7, 0.2);
+}
+.theme-SGL {
+  --theme-primary: #6D28D9;
+  --theme-soft: #F5F3FF;
+  --theme-border: #C4B5FD;
+  --theme-hl: rgba(109, 40, 217, 0.2);
+}
+.theme-HDG {
+  --theme-primary: #78350F;
+  --theme-soft: #FFF7ED;
+  --theme-border: #FDBA74;
+  --theme-hl: rgba(120, 53, 15, 0.2);
+}
+.theme-FRG {
+  --theme-primary: #3F6212;
+  --theme-soft: #F7FEE7;
+  --theme-border: #BEF264;
+  --theme-hl: rgba(63, 98, 18, 0.2);
+}
+
+.level-tab.active[data-level="GNP"] { background: #A16207; border-color: #A16207; }
+.level-tab.active[data-level="SGL"] { background: #6D28D9; border-color: #6D28D9; }
+.level-tab.active[data-level="HDG"] { background: #78350F; border-color: #78350F; }
+.level-tab.active[data-level="FRG"] { background: #3F6212; border-color: #3F6212; }

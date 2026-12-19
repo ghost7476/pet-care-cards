@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-8" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-8" />
+  <link rel="stylesheet" href="styles.css?v=20261219-9" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-9" />
   <style>
     .ref-wrap { max-width: 960px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
     .ref-tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; background: var(--bg-card); padding: 8px; border-radius: 14px; border: 1.5px solid #DCE3EA; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
@@ -101,6 +101,10 @@
         <button class="level-tab" data-level="TRT" type="button">🐢 龜</button>
         <button class="level-tab" data-level="GCK" type="button">🦎 守宮</button>
         <button class="level-tab" data-level="FSH" type="button">🐠 魚</button>
+        <button class="level-tab" data-level="GNP" type="button">🦫 天竺鼠</button>
+        <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
+        <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
+        <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
       </div>
     </div>
   </nav>
@@ -108,7 +112,7 @@
   <main class="ref-wrap">
     <div class="ref-tool-tabs" role="tablist" aria-label="速查工具分頁">
       <button class="ref-tab-btn active" data-ref-tab="symptom" type="button">🔎 症狀反查自檢表</button>
-      <button class="ref-tab-btn" data-ref-tab="tox" type="button">☠️ 急慢性毒物庫（32項）</button>
+      <button class="ref-tab-btn" data-ref-tab="tox" type="button">☠️ 急慢性毒物庫（40項）</button>
       <button class="ref-tab-btn" data-ref-tab="soap" type="button">🩺 SOAP 看診病史卡</button>
     </div>
 
@@ -133,7 +137,7 @@
 
     <!-- Tab 2: Expanded 32-Item Toxicology Lookup -->
     <section class="ref-section ref-panel" data-ref-panel="tox">
-      <h2 class="ref-title">☠️ 跨物種急／慢性毒物與禁忌紅綠燈速查（32 大類）</h2>
+      <h2 class="ref-title">☠️ 跨物種急／慢性毒物與禁忌紅綠燈速查（40 大類）</h2>
       <p class="ref-sub">涵蓋食物、觀葉植物、居家香氛／毒氣、人用藥與特寵禁用抗生素；可搭配上方物種按鈕與下方風險級別即時過濾。</p>
       <div class="tox-controls">
         <input id="toxSearch" class="search-input" style="min-width:220px;flex:1;" type="search" placeholder="搜尋毒物（百合、木糖醇、黃金葛、精油、抗生素...）" />
@@ -203,7 +207,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-  <script src="data/reference_db.js?v=20261219-8"></script>
+  <script src="data/reference_db.js?v=20261219-9"></script>
   <script>
     (() => {
       let activeSpecies = "ALL";
@@ -357,6 +361,6 @@
       });
     })();
   </script>
-  <script src="site_ux.js?v=20261219-8"></script>
+  <script src="site_ux.js?v=20261219-9"></script>
 </body>
 </html>

@@ -103,7 +103,7 @@
         return;
       }
       const s = document.createElement("script");
-      s.src = `${src}?v=20261219-6`;
+      s.src = `${src}?v=20261219-9`;
       s.onload = resolve;
       s.onerror = resolve;
       document.head.appendChild(s);

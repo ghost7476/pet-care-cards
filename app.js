@@ -8,7 +8,7 @@
         : window.CARE_CARDS || [];
 
   const STORAGE_KEY = `pet_cards_state_${mode}_v1`;
-  const VALID_SPECIES = ["ALL", "DOG", "CAT", "RAB", "HAM", "BRD", "TRT", "GCK", "FSH"];
+  const VALID_SPECIES = ["ALL", "DOG", "CAT", "RAB", "HAM", "BRD", "TRT", "GCK", "FSH", "GNP", "SGL", "HDG", "FRG"];
 
   const SPECIES_LABELS = {
     DOG: "🐶 狗",
@@ -18,7 +18,11 @@
     BRD: "🦜 寵物鳥",
     TRT: "🐢 烏龜",
     GCK: "🦎 守宮",
-    FSH: "🐠 觀賞魚"
+    FSH: "🐠 觀賞魚",
+    GNP: "🦫 天竺鼠",
+    SGL: "🐿️ 蜜袋鼯",
+    HDG: "🦔 刺蝟",
+    FRG: "🐸 角蛙"
   };
 
   const state = {

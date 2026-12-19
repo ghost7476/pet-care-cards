@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-7" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-7" />
+  <link rel="stylesheet" href="styles.css?v=20261219-9" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-9" />
   <style>
     .scenario-stage { max-width: 920px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
     .scenario-meta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-sub); }
@@ -75,12 +75,16 @@
         <button class="level-tab" data-level="TRT" type="button">🐢 龜</button>
         <button class="level-tab" data-level="GCK" type="button">🦎 守宮</button>
         <button class="level-tab" data-level="FSH" type="button">🐠 魚</button>
+        <button class="level-tab" data-level="GNP" type="button">🦫 天竺鼠</button>
+        <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
+        <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
+        <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
       </div>
     </div>
   </nav>
 
   <div class="med-disclaimer-bar" role="note">
-    <span>🚨 <strong>全 8 物種真實突發情境拆解：</strong>點擊每篇案例的「<strong>！展開專業拆解</strong>」查看緊急處置步驟，並可一鍵直達對應心智圖、SVG 圖表與臨床醫病溝通分頁。</span>
+    <span>🚨 <strong>全 12 物種真實突發情境拆解：</strong>點擊每篇案例的「<strong>！展開專業拆解</strong>」查看緊急處置步驟，並可一鍵直達對應心智圖、SVG 圖表與臨床醫病溝通分頁。</span>
   </div>
 
   <main class="scenario-stage">
@@ -91,7 +95,7 @@
     <div id="scenarioList" style="display:flex;flex-direction:column;gap:14px;"></div>
   </main>
 
-  <script src="data/scenarios_data.js?v=20261219-6"></script>
+  <script src="data/scenarios_data.js?v=20261219-9"></script>
   <script>
     (() => {
       const listEl = document.getElementById("scenarioList");
@@ -202,6 +206,6 @@
       }
     })();
   </script>
-  <script src="site_ux.js?v=20261219-6"></script>
+  <script src="site_ux.js?v=20261219-9"></script>
 </body>
 </html>

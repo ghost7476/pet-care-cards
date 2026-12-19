@@ -310,3 +310,71 @@ window.SYMPTOM_CHECKER_DB = [
     link: { label: "→ 看觀賞魚疾病臨床參考", url: "health.html#FSH/FSH-H01?tab=clinical" }
   }
 ];
+
+
+// Phase 3+ Exotic Species Toxicology (+8 -> 40 items) & Symptom Checker (+4 -> 24 items)
+window.TOX_DB.push(
+  { level: "acute", badge: "🔴 急性劇毒", name: "盤尼西林類／林可黴素／克林黴素等口服抗生素（天竺鼠致命）", species: ["GNP"], speciesLabel: "🦫 天竺鼠", detail: "瞬間殺光盲腸革蘭氏陽性好菌引發致命梭菌腸毒血症，看病務必找特寵專科。" },
+  { level: "acute", badge: "🔴 急性劇毒", name: "犬貓除蚤滴劑（除蟲菊酯／芬普尼）與茶樹精油洗劑", species: ["HDG", "SGL", "GNP"], speciesLabel: "🦔 刺蝟、🐿️ 蜜袋鼯、🦫 天竺鼠", detail: "體型微小且刺蝟會塗沫舔食，微量化學毒物即可引發劇烈神經抽搐死亡。" },
+  { level: "acute", badge: "🔴 急性劇毒", name: "洗碗精／肥皂殘留、酒精噴霧與未除氯自來水（兩棲經皮劇毒）", species: ["FRG"], speciesLabel: "🐸 角蛙", detail: "兩棲皮膚無角質屏障直接吸收水中化學毒物，數小時內可致抽搐、水腫與紅腿敗血死亡。" },
+  { level: "acute", badge: "🔴 急性劇毒", name: "葡萄／葡萄乾／洋蔥／巧克力／酪梨（蜜袋鼯與刺蝟劇毒）", species: ["SGL", "HDG", "GNP"], speciesLabel: "🐿️ 蜜袋鼯、🦔 刺蝟、🦫 天竺鼠", detail: "引發急性腎損傷、溶血貧血、心律不整與神經抽搐，永久嚴禁餵食。" },
+  { level: "chronic", badge: "🟠 慢性中毒", name: "純水果＋大量麵包蟲／高磷低鈣飲食（蜜袋鼯 MBD）", species: ["SGL"], speciesLabel: "🐿️ 蜜袋鼯", detail: "磷遠高於鈣導致身體狂抽骨鈣，數月內爆發低血鈣後肢癱瘓與病理性骨折！" },
+  { level: "chronic", badge: "🟠 慢性中毒", name: "長期欠缺新鮮維生素 C 來源（或僅滴在水瓶中）", species: ["GNP"], speciesLabel: "🦫 天竺鼠", detail: "水瓶維 C 照光極快氧化失效，缺乏 2 週即可爆發致命壞血病（關節腫痛、後肢拖行）。" },
+  { level: "chronic", badge: "🟠 慢性中毒", name: "過量麵包蟲／大麥蟲／高脂乳鼠（肥胖脂肪肝與眼霧）", species: ["HDG", "FRG"], speciesLabel: "🦔 刺蝟、🐸 角蛙", detail: "導致刺蝟胖到捲不起球爆發脂肪肝；角蛙則引發角膜脂質沉積（眼霧失明）與腎衰。" },
+  { level: "caution", badge: "🟡 結構危險", name: "舊毛巾抽絲線頭／人類長髮／倉鼠跑輪（天竺鼠禁）", species: ["SGL", "HDG", "GNP"], speciesLabel: "🐿️ 蜜袋鼯、🦔 刺蝟、🦫 天竺鼠", detail: "細線與長髮極易勒斷蜜袋鼯與刺蝟腳趾；跑輪會直接折斷天竺鼠僵直脊椎！" }
+);
+
+window.SYMPTOM_CHECKER_DB.push(
+  {
+    id: "SYM-21",
+    group: "neuro",
+    groupLabel: "🧠 神經行動",
+    urgency: "red",
+    urgencyLabel: "🔴 當日急診",
+    species: ["GNP"],
+    speciesLabel: "🦫 天竺鼠",
+    symptom: "後腳關節腫痛、後肢拖行不願走動、毛粗不吹口哨且拒食停便",
+    ddx: "維生素 C 缺乏症（壞血病）、腸胃停滯（GI Stasis）、脊椎外傷",
+    action: "當日送特寵醫院接受高劑量維 C、止痛與 X 光檢查；日後改每天直接吃甜椒或維 C 錠。",
+    link: { label: "→ 看缺維 C 進展光譜尺", url: "health.html#GNP/GNP-H01?tab=scale" }
+  },
+  {
+    id: "SYM-22",
+    group: "neuro",
+    groupLabel: "🧠 神經行動",
+    urgency: "red",
+    urgencyLabel: "🔴 立刻急診",
+    species: ["SGL"],
+    speciesLabel: "🐿️ 蜜袋鼯",
+    symptom: "爬籠頻頻滑落、雙側後肢無力拖行癱瘓、抓不住布料或低血鈣抽搐",
+    ddx: "低血鈣代謝性骨病（MBD / NSHP，高磷低鈣飲食所致）、脊椎外傷骨折",
+    action: "立刻移出高籠改放低矮軟箱防骨折！火速送特寵照 X 光、補鈣止痛並全面轉換科學食譜。",
+    link: { label: "→ 看蜜袋鼯 MBD 臨床參考", url: "health.html#SGL/SGL-H01?tab=clinical" }
+  },
+  {
+    id: "SYM-23",
+    group: "neuro",
+    groupLabel: "🧠 神經行動",
+    urgency: "red",
+    urgencyLabel: "🔴 立刻回溫急診",
+    species: ["HDG"],
+    speciesLabel: "🦔 刺蝟",
+    symptom: "肚子冰冷縮球叫不醒、走路劇烈搖晃像喝醉或後肢漸進無力翻倒",
+    ddx: "低溫休克（冬眠試圖，< 22°C 致命！）、中耳炎、腳趾纏毛痛、WHS 搖晃症",
+    action: "先摸肚子量室溫！若冰冷立刻貼身緩慢回溫 30–60 分鐘（勿用吹風機），並送特寵排查！",
+    link: { label: "→ 看刺蝟溫度紅綠燈與 WHS", url: "health.html#HDG/HDG-H01?tab=scale" }
+  },
+  {
+    id: "SYM-24",
+    group: "skin",
+    groupLabel: "👁 皮膚眼口",
+    urgency: "red",
+    urgencyLabel: "🔴 立刻急診",
+    species: ["FRG"],
+    speciesLabel: "🐸 角蛙",
+    symptom: "箱底見大腿內側／腹部鮮紅出血斑點，或全身透明水球狀腫脹排尿不消",
+    ddx: "紅腿病（細菌性敗血症）、全身水腫腎衰、未除氯／洗劑水質經皮中毒",
+    action: "戴濕無粉手套立刻換潔淨除氯淺水，絕勿戳破水腫！火速送兩棲爬蟲專科獸醫。",
+    link: { label: "→ 看角蛙五大急症速判表", url: "health.html#FRG/FRG-H01?tab=matrix" }
+  }
+);
