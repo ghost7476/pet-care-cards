@@ -53,15 +53,17 @@
 
     installBtnEl = document.getElementById("uxInstallBtn");
 
-    const darkBtn = document.getElementById("uxDarkBtn");
-    darkBtn.addEventListener("click", () => {
-      isDark = !isDark;
-      document.documentElement.classList.toggle("dark-mode", isDark);
-      darkBtn.textContent = isDark ? "☀️" : "🌙";
-      try {
-        localStorage.setItem(DARK_KEY, isDark ? "1" : "0");
-      } catch {}
-    });
+      const darkBtn = document.getElementById("uxDarkBtn");
+      darkBtn.addEventListener("click", () => {
+        isDark = !isDark;
+        document.documentElement.classList.toggle("dark-mode", isDark);
+        darkBtn.textContent = isDark ? "☀️" : "🌙";
+        const mDark = document.getElementById("mobileDarkBtn");
+        if (mDark) mDark.textContent = isDark ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(DARK_KEY, isDark ? "1" : "0");
+        } catch {}
+      });
 
     const fontBtn = document.getElementById("uxFontBtn");
     fontBtn.addEventListener("click", () => {
@@ -88,6 +90,91 @@
       }
       alert("📱 安裝離線 App 方式：\n點選瀏覽器選單（⋮ 或分享鈕），選擇「安裝應用程式」或「加入主畫面」，斷網也能在看診途中查閱全部圖卡！");
     });
+  }
+
+  // Dynamic Collapsible Mobile Toolbar (auto-shrinks on phone screens & auto-collapses on scroll)
+  const navToolbar = document.querySelector(".app-toolbar");
+  if (navToolbar && !navToolbar.querySelector(".mobile-bar-header")) {
+    const activePageEl = navToolbar.querySelector(".nav-link-btn.active-page");
+    const pageTitle = activePageEl ? activePageEl.textContent.trim() : "🐾 寵物照護圖鑑";
+    const activeSpeciesEl = navToolbar.querySelector(".level-tab.active");
+    const initSpecies = activeSpeciesEl ? activeSpeciesEl.textContent.trim() : "";
+
+    const mHeader = document.createElement("div");
+    mHeader.className = "mobile-bar-header";
+    mHeader.innerHTML = `
+      <div class="mobile-bar-status">
+        <span class="mobile-bar-page">${pageTitle}</span>
+        ${initSpecies ? `<span id="mobileSpeciesBadge" class="mobile-bar-species">${initSpecies}</span>` : ""}
+      </div>
+      <div class="mobile-bar-controls">
+        <button id="mobileDarkBtn" class="mobile-mini-btn" type="button" title="深色模式">${isDark ? "☀️" : "🌙"}</button>
+        <button id="mobileMenuToggle" class="mobile-mini-btn" type="button" aria-expanded="false">☰ 選單 / 寵物</button>
+      </div>
+    `;
+    navToolbar.insertBefore(mHeader, navToolbar.firstChild);
+
+    // Start collapsed on mobile so >90% of screen is immediately readable
+    navToolbar.classList.add("mobile-collapsed");
+
+    const toggleBtn = document.getElementById("mobileMenuToggle");
+    const speciesBadge = document.getElementById("mobileSpeciesBadge");
+    const mDarkBtn = document.getElementById("mobileDarkBtn");
+
+    function setMobileExpanded(expanded) {
+      navToolbar.classList.toggle("mobile-collapsed", !expanded);
+      toggleBtn.classList.toggle("active", expanded);
+      toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggleBtn.textContent = expanded ? "✕ 收合選單" : "☰ 選單 / 寵物";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isCollapsed = navToolbar.classList.contains("mobile-collapsed");
+      setMobileExpanded(isCollapsed);
+    });
+
+    if (mDarkBtn) {
+      mDarkBtn.addEventListener("click", () => {
+        const dBtn = document.getElementById("uxDarkBtn");
+        if (dBtn) {
+          dBtn.click();
+        } else {
+          isDark = !isDark;
+          document.documentElement.classList.toggle("dark-mode", isDark);
+          mDarkBtn.textContent = isDark ? "☀️" : "🌙";
+          try { localStorage.setItem(DARK_KEY, isDark ? "1" : "0"); } catch {}
+        }
+      });
+    }
+
+    // Update species badge & auto-collapse menu after picking a species on mobile
+    navToolbar.querySelectorAll(".level-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (speciesBadge) speciesBadge.textContent = tab.textContent.trim();
+        if (window.innerWidth <= 760) {
+          setTimeout(() => setMobileExpanded(false), 120);
+        }
+      });
+    });
+
+    // Auto-collapse expanded menu when user scrolls down to read
+    let lastScrollY = window.scrollY || 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const y = window.scrollY || 0;
+        navToolbar.classList.toggle("mobile-scrolled", y > 12);
+        if (window.innerWidth <= 760 && y > lastScrollY + 45 && !navToolbar.classList.contains("mobile-collapsed")) {
+          // Do not auto-collapse while user is typing in search input
+          const activeTag = document.activeElement ? document.activeElement.tagName : "";
+          if (activeTag !== "INPUT") {
+            setMobileExpanded(false);
+          }
+        }
+        lastScrollY = y;
+      },
+      { passive: true }
+    );
   }
 
   // Global Command Palette (Ctrl+K)
