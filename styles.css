@@ -1284,3 +1284,53 @@ html.dark-mode .pet-tag.tag-info { background: rgba(51, 65, 85, 0.5); color: #CB
   color: var(--theme-primary);
   border: 1px solid var(--theme-border);
 }
+
+
+/* =========================================================
+   Two-Row Toolbar Layout (Page Nav Row + Species Filter Row)
+   ========================================================= */
+.toolbar-inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.toolbar-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.page-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.species-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px dashed #DCE3EA;
+}
+
+html.dark-mode .species-filter-row {
+  border-top-color: #334155;
+}
+
+.species-row-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #64748B;
+  margin-right: 2px;
+  user-select: none;
+}
+
+html.dark-mode .species-row-label {
+  color: #94A3B8;
+}

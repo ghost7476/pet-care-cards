@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-1" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <link rel="stylesheet" href="styles.css?v=20261219-2" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-2" />
   <style>
     .ref-wrap { max-width: 960px; margin: 18px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
     .ref-section { background: var(--bg-card); border-radius: 16px; border: 1.5px solid #DCE3EA; padding: 18px 20px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
@@ -40,14 +40,16 @@
 <body>
   <nav class="app-toolbar" aria-label="速查工具列">
     <div class="toolbar-inner">
-      <div class="level-tabs">
-        <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
-        <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
-        <a class="nav-link-btn health-link" href="health.html">🩺 疾病與中毒</a>
-        <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
-        <a class="nav-link-btn ref-link active-page" href="reference.html">📋 毒物與病史卡</a>
+      <div class="toolbar-row-top">
+        <div class="page-nav-group">
+          <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
+          <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
+          <a class="nav-link-btn health-link" href="health.html">🩺 疾病與中毒</a>
+          <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
+          <a class="nav-link-btn ref-link active-page" href="reference.html">📋 毒物與病史卡</a>
+        </div>
+        <div class="toolbar-actions"></div>
       </div>
-      <div class="toolbar-actions"></div>
     </div>
   </nav>
 

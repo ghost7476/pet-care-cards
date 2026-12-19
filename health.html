@@ -10,19 +10,57 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-1" />
-  <link rel="stylesheet" href="visuals.css?v=20261219-1" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-1" />
+  <link rel="stylesheet" href="styles.css?v=20261219-2" />
+  <link rel="stylesheet" href="visuals.css?v=20261219-2" />
+  <link rel="stylesheet" href="site_ux.css?v=20261219-2" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="疾病與中毒圖卡工具列">
     <div class="toolbar-inner">
-      <div class="level-tabs" role="tablist">
-        <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
-        <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
-        <a class="nav-link-btn health-link active-page" href="health.html">🩺 疾病與中毒</a>
-        <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
-        <a class="nav-link-btn ref-link" href="reference.html">📋 毒物與病史卡</a>
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
+          <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
+          <a class="nav-link-btn health-link active-page" href="health.html">🩺 疾病與中毒</a>
+          <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
+          <a class="nav-link-btn ref-link" href="reference.html">📋 毒物與病史卡</a>
+        </div>
+
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋疾病、百合、精油、腎病..." aria-label="搜尋疾病與中毒卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <div class="export-group">
+            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
+            <div id="exportMenu" class="export-menu" role="menu">
+              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟測驗遮罩：將匯出空白測驗卷</div>
+              <button class="export-menu-item" data-export-mode="current" type="button">
+                <span>🖼️ 只匯出目前視圖</span>
+                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="full" type="button">
+                <span>📚 匯出完整圖卡</span>
+                <span class="export-menu-sub">展開心智圖＋全部視覺與臨床分頁</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="story" type="button">
+                <span>📱 社群衛教限動卡（9:16）</span>
+                <span class="export-menu-sub">1080×1920 精選衛教卡</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-card" type="button">
+                <span>🃏 匯出本卡 Anki (.tsv)</span>
+                <span class="export-menu-sub">單卡知識點匯入 Anki 記憶牌組</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-level" type="button">
+                <span>🗂 匯出本篩選 Anki (.tsv)</span>
+                <span class="export-menu-sub">匯出目前篩選範圍全部卡片</span>
+              </button>
+            </div>
+          </div>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="動物物種篩選">
+        <span class="species-row-label">🐾 選擇寵物：</span>
         <button class="level-tab active" data-level="ALL" type="button">全部</button>
         <button class="level-tab" data-level="DOG" type="button">🐶 狗</button>
         <button class="level-tab" data-level="CAT" type="button">🐱 貓</button>
@@ -32,38 +70,6 @@
         <button class="level-tab" data-level="TRT" type="button">🐢 龜</button>
         <button class="level-tab" data-level="GCK" type="button">🦎 守宮</button>
         <button class="level-tab" data-level="FSH" type="button">🐠 魚</button>
-      </div>
-
-      <div class="toolbar-actions">
-        <input id="searchInput" class="search-input" type="search" placeholder="搜尋疾病、百合、精油、腎病..." aria-label="搜尋疾病與中毒卡" />
-        <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
-        <div class="export-group">
-          <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出 PNG</button>
-          <div id="exportMenu" class="export-menu" role="menu">
-            <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟測驗遮罩：將匯出空白測驗卷</div>
-            <button class="export-menu-item" data-export-mode="current" type="button">
-              <span>🖼️ 只匯出目前視圖</span>
-              <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
-            </button>
-            <button class="export-menu-item" data-export-mode="full" type="button">
-              <span>📚 匯出完整圖卡</span>
-              <span class="export-menu-sub">展開心智圖＋全部視覺與臨床分頁</span>
-            </button>
-            <button class="export-menu-item" data-export-mode="story" type="button">
-              <span>📱 社群衛教限動卡（9:16）</span>
-              <span class="export-menu-sub">1080×1920 精選衛教卡</span>
-            </button>
-            <button class="export-menu-item" data-export-mode="anki-card" type="button">
-              <span>🃏 匯出本卡 Anki (.tsv)</span>
-              <span class="export-menu-sub">單卡知識點匯入 Anki 記憶牌組</span>
-            </button>
-            <button class="export-menu-item" data-export-mode="anki-level" type="button">
-              <span>🗂 匯出本篩選 Anki (.tsv)</span>
-              <span class="export-menu-sub">匯出目前篩選範圍全部卡片</span>
-            </button>
-          </div>
-        </div>
-        <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
       </div>
     </div>
   </nav>
@@ -82,11 +88,11 @@
 
   <script>window.APP_MODE = "health";</script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
-  <script src="data/health_cards.js?v=20261219-1"></script>
-  <script src="data/visuals_overlay.js?v=20261219-1"></script>
-  <script src="data/clinical_overlay.js?v=20261219-1"></script>
-  <script src="visuals.js?v=20261219-1"></script>
-  <script src="app.js?v=20261219-1"></script>
-  <script src="site_ux.js?v=20261219-1"></script>
+  <script src="data/health_cards.js?v=20261219-2"></script>
+  <script src="data/visuals_overlay.js?v=20261219-2"></script>
+  <script src="data/clinical_overlay.js?v=20261219-2"></script>
+  <script src="visuals.js?v=20261219-2"></script>
+  <script src="app.js?v=20261219-2"></script>
+  <script src="site_ux.js?v=20261219-2"></script>
 </body>
 </html>

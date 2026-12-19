@@ -160,3 +160,182 @@ window.PET_CLINICAL = {
     references: ["LafeberVet — Wet Tail (Proliferative Ileitis) in Hamsters", "Merck Veterinary Manual — Diseases of Hamsters"]
   }
 };
+
+
+// Phase 2 Clinical Overlay — 補齊全 8 大物種臨床參考與醫病溝通指引
+Object.assign(window.PET_CLINICAL, {
+  "DOG-H01": {
+    title: "犬急性胰臟炎與急性毒物（木糖醇／葡萄／巧克力）臨床參考",
+    staging: "毒物去汙黃金窗：誤食 0–2 小時（由獸醫評估催吐＋活性碳）｜胰臟炎依疼痛、脫水與全身發炎反應分輕重度",
+    homeMetrics: "精確體重、誤食精確品項／克數／包裝成分照、最後進食與開始嘔吐時間、嘔吐物與糞便顏色照片",
+    ddx: ["急性胰臟炎", "腸胃道異物阻塞", "急性出血性腸胃炎 (AHDS)", "木糖醇／葡萄／巧克力／人藥中毒", "子宮蓄膿（未絕育母犬）"],
+    workup: [
+      { test: "犬胰臟炎快篩（cPLI）＋血檢生化（含血糖、肝腎）", purpose: "快速確認胰臟發炎程度；木糖醇誤食須密集監測低血糖與 ALT 肝指數" },
+      { test: "腹腔 X 光／超音波", purpose: "排除腸胃異物阻塞（處置方向完全不同！），評估胰臟周圍發炎與腹水" }
+    ],
+    treatments: [
+      { phase: "胰臟炎住院支持", detail: "靜脈輸液矯正脫水與電解質、強效止吐（Maropitant）、積極止痛，穩定後早期給予低脂易消化飲食（不再一律長時間禁食）。" },
+      { phase: "急診毒物去汙", detail: "安全窗口內由獸醫注射專用催吐劑、活性碳吸附；木糖醇需靜脈葡萄糖輸液護肝，葡萄需 48 小時積極輸液護腎。" }
+    ],
+    vetDiscussion: [
+      "這次的嘔吐腹痛需要先拍 X 光／腹超排除異物阻塞嗎？cPLI 快篩結果如何？",
+      "依體重與誤食克數計算，是否已達中毒劑量？需要住院監測 48 小時肝腎指數嗎？",
+      "出院後的低脂飲食需要維持多久？哪些零食未來必須永久禁止？"
+    ],
+    contraindications: [
+      "禁止自行給狗狗餵食人用止痛藥、胃藥或高油高脂食物",
+      "若狗狗已出現意識模糊、抽搐或誤食腐蝕性化學品，絕對不可催吐！"
+    ],
+    references: ["ASPCA Animal Poison Control Center", "Merck Veterinary Manual — Canine Pancreatitis & Toxicology"]
+  },
+
+  "CAT-H02": {
+    title: "貓尿道阻塞（FLUTD）與肥厚性心肌病（HCM）急診臨床溝通",
+    staging: "尿閉 24–48h 內恐引發致命高血鉀（K+ > 6.5–7.0 mEq/L）｜貓心肌病 ACVIM Stage A / B1 / B2 / C / D",
+    homeMetrics: "最後一次正常排尿時間、砂盆尿塊大小變化、熟睡呼吸次數 SRR、有無張口喘氣或後肢冰冷無力發作時間",
+    ddx: ["尿道栓子／結石阻塞", "貓自發性膀胱炎 (FIC)", "肥厚性心肌病 (HCM) 伴心衰肺水腫", "貓主動脈血栓 (ATE)", "氣喘／胸水（乳糜胸、FIP）"],
+    workup: [
+      { test: "尿閉急診：電解質（血鉀）＋心電圖（ECG）＋腎指數", purpose: "高血鉀會瞬間致心律不整心跳停止，鎮靜導尿前須先穩住心臟與血鉀！" },
+      { test: "胸腔 X 光／心超（FAST scan）＋ proBNP", purpose: "區分張口喘氣是心因性肺水腫、胸水還是貓氣喘（處置截然不同）" }
+    ],
+    treatments: [
+      { phase: "尿閉急診處置", detail: "穩定高血鉀與脫水後，鎮靜／麻醉下放置導尿管沖洗減壓、住院留置導尿管 24–48h 監測排尿與阻塞後多尿（Post-obstructive diuresis）。" },
+      { phase: "HCM 心衰／血栓處置", detail: "極低壓力進氧氣箱、利尿劑排肺水、強效止痛（血栓極度劇痛！）與抗血栓評估。" }
+    ],
+    vetDiscussion: [
+      "導尿前測得的血鉀與腎指數目前高嗎？需要住院留置導尿管幾天觀察復發？",
+      "尿檢與 X 光看到的是結石、結晶，還是壓力性自發性膀胱炎（FIC）？",
+      "若是心臟病（HCM），出院後居家 SRR 警戒值是多少？需要吃抗血栓藥（如 Clopidogrel）嗎？"
+    ],
+    contraindications: [
+      "懷疑尿閉時絕對禁止用力按壓脹硬的膀胱（恐致膀胱破裂！）",
+      "張口喘氣的貓極度脆弱，切忌強行保定、灌水或反覆折騰拍照"
+    ],
+    references: ["ACVIM Consensus Statement Guidelines for Feline Cardiomyopathies (2020)", "AAFP / ISFM Feline Urinary Tract Disease Guidelines"]
+  },
+
+  "RAB-H02": {
+    title: "兔子齒科疾病與斜頸症（腦胞子蟲／中耳炎）特寵臨床參考",
+    staging: "齒科需評估牙冠過長 vs 牙根延伸膿包｜斜頸須鑑別中樞神經（腦胞子蟲）vs 周邊前庭（細菌性中耳炎）",
+    homeMetrics: "挑草吃軟的開始時間、流口水／流淚側別、歪頭方向、眼球震顫方向、體重變化與近 24h 排便量",
+    ddx: ["臼齒牙刺／咬合不正", "齒根膿包與鼻淚管阻塞", "腦胞子蟲症 (Encephalitozoon cuniculi)", "細菌性中耳／內耳炎", "後肢關節炎／腳底炎"],
+    workup: [
+      { test: "耳鏡／口腔檢查＋頭顱 X 光或斷層（CT）", purpose: "肉眼無法看清牙根與鼓室（中耳），影像學是確診牙根膿包與中耳炎的黃金標準" },
+      { test: "腦胞子蟲抗體檢驗（IgM/IgG）＋基礎血檢", purpose: "協助評估中樞感染活性並監測治療期腎功能" }
+    ],
+    treatments: [
+      { phase: "齒科處置", detail: "由特寵獸醫在安全氣體麻醉下以專用齒科器械精準修磨牙刺（切忌剪牙），並給予止痛與消炎支持。" },
+      { phase: "斜頸症治療", detail: "依病因給予兔專用驅蟲藥（如 Fenbendazole 連續療程）、安全抗生素、止暈止痛，搭配居家軟墊防翻滾撞傷與輔助餵食。" }
+    ],
+    vetDiscussion: [
+      "口腔檢查後，需要安排頭顱 X 光確認牙根有沒有壓迫鼻淚管或長膿包嗎？",
+      "斜頸症目前傾向腦胞子蟲還是中耳炎？療程通常需要幾週？居家該如何佈置防翻滾？",
+      "這次開立的抗生素確定對兔子盲腸菌叢安全嗎？用藥期間如果食慾下降該怎麼辦？"
+    ],
+    contraindications: [
+      "嚴禁口服 Penicillins（盤尼西林／Amoxicillin）、Lincomycin、Clindamycin、Erythromycin 等對兔具腸毒性之抗生素",
+      "禁止自行用人類指甲剪剪兔子牙齒"
+    ],
+    references: ["BSAVA Manual of Rabbit Medicine", "LafeberVet — Rabbit Dental Disease & Head Tilt"]
+  },
+
+  "BRD-H01": {
+    title: "寵物鳥急症（嗉囊炎・卡蛋・呼吸道）鳥科臨床參考與溝通",
+    staging: "鳥類失溫、尾羽呼吸擺動、蹲籠底均屬最高急迫度；就診前首重「低壓力＋保溫 28–30°C」",
+    homeMetrics: "體重（精確至 1g）、龍骨飽滿度、過去 24h 排泄物三色照片（糞／白尿酸／尿液）、是否剛接觸油煙／不沾鍋或開始下蛋",
+    ddx: ["細菌性或念珠菌嗉囊炎", "雌鳥卡蛋 (Dystocia / Egg Binding)", "細菌／麴菌呼吸道感染或氣囊蟎", "鐵氟龍 (PTFE) 毒氣急性肺水腫", "重金屬（鋅／鉛）中毒或肝病"],
+    workup: [
+      { test: "嗉囊拭子與糞便顯微鏡染色抹片", purpose: "快速區分細菌過度增生、念珠菌（酵母菌）、滴蟲或寄生蟲，決定精準用藥" },
+      { test: "鳥類 X 光（排查卡蛋／氣囊／重金屬異物）", purpose: "確認蛋殼鈣化程度與位置、氣囊混濁度或誤食金屬顆粒" }
+    ],
+    treatments: [
+      { phase: "急診穩定（先保命再檢查）", detail: "醫療保溫箱（約 29–32°C）＋氧氣支持＋溫熱皮下輸液；卡蛋常合併鈣劑注射、止痛保濕與專業無創助產。" },
+      { phase: "居家照護調整", detail: "配合精算體重之口服藥，並於康復後透過「遮光 12h＋移走窩巢＋轉換滋養丸」降低反覆發情卡蛋風險。" }
+    ],
+    vetDiscussion: [
+      "糞便與嗉囊抹片看到的主要是細菌、念珠菌還是寄生蟲？",
+      "如果是卡蛋，這次是軟殼蛋還是鈣化蛋？康復後建議如何調整日照與飲食避免再發？",
+      "鳥寶現在體重與龍骨評分正常嗎？回家保溫建議設在幾度？"
+    ],
+    contraindications: [
+      "嚴禁用手用力擠壓卡蛋母鳥腹部（易致蛋殼碎裂、輸卵管破裂大出血）",
+      "居家絕不可在有鳥的空間使用高溫不沾鍋、精油擴香、香氛蠟燭或殺蟲噴霧"
+    ],
+    references: ["LafeberVet — Avian Emergency & Egg Binding", "Harrison's Clinical Avian Medicine"]
+  },
+
+  "TRT-H01": {
+    title: "烏龜肺炎、腐甲、白眼病與 MBD 爬蟲臨床參考與醫病溝通",
+    staging: "爬蟲治療核心：「50% 醫療處置 ＋ 50% 環境溫濕度／UVB 修正」；溫度不夠時藥物無法正常代謝起效！",
+    homeMetrics: "體重、平常水溫／熱點溫度／冷區溫度、UVB 燈型號與已使用月數、每日主食清單、水中是否側浮與排酸紀錄",
+    ddx: ["細菌性／病毒性肺炎", "腐甲／爛甲（細菌或真菌感染）", "維生素 A 缺乏合併結膜炎（白眼病）", "代謝性骨病 (MBD)", "膀胱尿酸結石或母龜卡蛋"],
+    workup: [
+      { test: "三視角爬蟲 X 光（含水平側面像）", purpose: "評估左右肺部是否積液不對稱（肺炎確診關鍵）、甲殼骨密度與膀胱結石／卡蛋" },
+      { test: "口鼻分泌物／甲殼病灶抹片與細菌培養", purpose: "挑選對爬蟲有效且安全的抗生素或抗真菌藥物" }
+    ],
+    treatments: [
+      { phase: "肺炎與腐甲治療", detail: "維持該品種最佳高溫區（POTZ，常見約 28–30°C）提升免疫與藥效，由爬蟲獸醫開立注射型抗生素／霧化治療或甲殼清創。" },
+      { phase: "MBD 與結石長期修正", detail: "立即換裝有效 UVB 燈、調整鈣磷比飲食、陸龜規律溫水泡澡補水；大型結石需評估內視鏡或手術取出。" }
+    ],
+    vetDiscussion: [
+      "X 光看肺部積液嚴重嗎？治療期間水溫／乾養保溫建議設定在幾度？",
+      "白眼病目前需要先補充維生素 A，還是主要為細菌感染？點眼藥與乾養頻率怎麼安排？",
+      "我目前的 UVB 燈具、熱點溫度與飲食清單，哪一項最需要立刻修改以防復發？"
+    ],
+    contraindications: [
+      "切勿自行點含類固醇人用眼藥水，或自行注射過量維生素 A（恐致嚴重脫皮中毒）",
+      "肺炎烏龜切忌放回深冷水缸（恐因無力側浮溺水）"
+    ],
+    references: ["LafeberVet — Chelonian Respiratory Disease & Shell Rot", "Mader's Reptile and Amphibian Medicine and Surgery"]
+  },
+
+  "GCK-H01": {
+    title: "守宮代謝性骨病（MBD）、隱孢子蟲與腸阻塞爬蟲臨床參考",
+    staging: "MBD 早期可止損但已變形骨骼不可逆｜隱孢子蟲高度傳染須嚴格隔離檢疫 60–90 天",
+    homeMetrics: "體重曲線、尾巴最粗處與頭部寬度比例、使用底材種類、加熱墊實測溫度、鈣粉／D3 沾粉頻率、新鮮糞便樣本",
+    ddx: ["代謝性骨病 (MBD)", "隱孢子蟲症 (Cryptosporidium varanii)", "底材誤食腸阻塞", "寄生蟲（蟯蟲／球蟲）", "母守宮濾泡滯留／卡蛋"],
+    workup: [
+      { test: "糞便浮游／抹片與隱孢子蟲 PCR 檢測", purpose: "棍子尾暴瘦守宮必查！一般漂浮法常漏抓隱孢子蟲，PCR 敏感度最高" },
+      { test: "爬蟲 X 光與血鈣評估", purpose: "評估骨骼脫鈣程度、有無病理性骨折、消化道積沙阻塞或體內卡蛋" }
+    ],
+    treatments: [
+      { phase: "MBD 搶救與止損", detail: "由爬蟲獸醫評估口服／注射鈣劑、適當 D3／UVB 調整與止痛支持，並改為低矮無攀爬環境防脆弱骨骼再骨折。" },
+      { phase: "卡皮與脫肛急診", detail: "眼瞼卡皮由獸醫在放大鏡下安全移除；脫肛須立即無菌生理食鹽水保濕並送醫復位固定。" }
+    ],
+    vetDiscussion: [
+      "這次尾巴變細消瘦，建議直接做隱孢子蟲 PCR 還是先做基礎糞檢與 X 光？",
+      "若確診 MBD，目前的鈣粉、含 D3 鈣粉與綜合維生素的每週輪替頻率建議怎麼調整？",
+      "如果有多隻守宮，建議用哪種消毒劑才能有效殺滅隱孢子蟲卵囊（一般酒精與漂白水殺不死！）？"
+    ],
+    contraindications: [
+      "一般酒精與漂白水無法殺死隱孢子蟲卵囊，病鼠／病爬蟲器皿絕不可混用！",
+      "切勿乾撕守宮腳趾或眼皮卡皮，易撕裂組織感染壞死"
+    ],
+    references: ["LafeberVet — Leopard Gecko MBD & Cryptosporidiosis", "Merck Veterinary Manual — Diseases of Reptiles"]
+  },
+
+  "FSH-H01": {
+    title: "觀賞魚水質中毒（氨／亞硝酸鹽）與高發魚病臨床排查指南",
+    staging: "健康魚缸水質鐵律：NH₃ = 0 ppm ｜ NO₂⁻ = 0 ppm ｜ NO₃⁻ < 20–40 ppm ｜ 換水溫差 < 2°C",
+    homeMetrics: "滴定試劑實測值（NH₃、NO₂⁻、NO₃⁻、pH）、水溫、缸體公升數、開缸週數、換水頻率、同缸混養物種（含蝦螺）與病魚近拍影片",
+    ddx: ["急性／慢性氨或亞硝酸鹽中毒", "白點病 (Ichthyophthirius multifiliis)", "絲絨病 (Oodinium)", "細菌性爛鰭／水黴菌感染", "腎衰／細菌性立鱗腹水或魚鰾失調"],
+    workup: [
+      { test: "液體滴定水質檢測（優於試紙）", purpose: "90% 魚病根源在水質，先排除氨／亞硝酸鹽／餘氯中毒才不會越下藥越死" },
+      { test: "體表黏液與魚鰓顯微鏡抹片（水產／特寵獸醫）", purpose: "精準區分白點蟲、車輪蟲、指環蟲、柱狀菌或水黴菌，避免盲目混藥" }
+    ],
+    treatments: [
+      { phase: "水質急救（第一位）", detail: "立刻停餵 48h、換 30–50% 除氯對溫水、加強打氣增氧、補充優質硝化菌；若有亞硝酸鹽中毒，專業上可依魚種評估極微量無碘鹽保護魚鰓（無鱗魚與水草缸須謹慎）。" },
+      { phase: "隔離缸對症治療", detail: "將病魚移至獨立檢疫缸（移除活性碳）對症處理，避免傷害主缸硝化系統與蝦螺水草。" }
+    ],
+    vetDiscussion: [
+      "這組水質測試數值（氨／亞硝酸鹽／pH）看起來是水質中毒主因，還是原發性寄生蟲感染？",
+      "我缸裡有混養米蝦／螺／鼠魚，哪些成分（如銅劑、福馬林、鹽）是絕對不能用的？",
+      "隔離治療期間，檢疫缸的換水補藥節奏與升溫上限建議怎麼設定？"
+    ],
+    contraindications: [
+      "嚴禁在含有米蝦、觀賞螺、異型或鼠魚的缸內使用含銅藥劑",
+      "嚴禁將多種成藥同時倒進主缸，或用自來水直接沖洗生化濾材"
+    ],
+    references: ["Merck Veterinary Manual — Aquarium Fish Diseases & Water Quality", "Noga's Fish Disease: Diagnosis and Treatment"]
+  }
+});
