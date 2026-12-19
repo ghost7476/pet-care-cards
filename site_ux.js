@@ -103,7 +103,7 @@
         return;
       }
       const s = document.createElement("script");
-      s.src = `${src}?v=20261219-2`;
+      s.src = `${src}?v=20261219-6`;
       s.onload = resolve;
       s.onerror = resolve;
       document.head.appendChild(s);
@@ -115,7 +115,8 @@
     await Promise.all([
       window.CARE_CARDS ? Promise.resolve() : loadScriptOnce("data/care_cards.js"),
       window.BEHAVIOR_CARDS ? Promise.resolve() : loadScriptOnce("data/behavior_cards.js"),
-      window.HEALTH_CARDS ? Promise.resolve() : loadScriptOnce("data/health_cards.js")
+      window.HEALTH_CARDS ? Promise.resolve() : loadScriptOnce("data/health_cards.js"),
+      window.SCENARIO_CARDS ? Promise.resolve() : loadScriptOnce("data/scenarios_data.js")
     ]);
 
     searchItems = [];
@@ -149,6 +150,16 @@
         haystack: `${c.id} ${c.species} ${c.title} ${c.core} ${c.memory || ""}`.toLowerCase()
       });
     });
+    (window.SCENARIO_CARDS || []).forEach((s) => {
+      searchItems.push({
+        type: "scenario",
+        badge: `🚨 突發情境 · ${s.species}`,
+        title: s.title,
+        sub: s.verdict,
+        url: `scenarios.html#${s.id}`,
+        haystack: `${s.id} ${s.species} ${s.badge} ${s.title} ${s.verdict} ${s.summary}`.toLowerCase()
+      });
+    });
     indexBuilt = true;
   }
 
@@ -171,6 +182,7 @@
           <button class="cmdk-filter" data-filter="care" type="button">🏠 照護與高齡</button>
           <button class="cmdk-filter" data-filter="behavior" type="button">🐾 行為解讀</button>
           <button class="cmdk-filter" data-filter="health" type="button">🩺 疾病與中毒</button>
+          <button class="cmdk-filter" data-filter="scenario" type="button">🚨 突發情境</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>
       </div>

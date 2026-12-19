@@ -968,3 +968,166 @@ Object.assign(window.PET_VISUALS, {
     ]
   }
 });
+
+
+// Phase 2.6 Senior Care Visuals Overlay (HHHHHMM 生活品質量表光譜尺)
+Object.assign(window.PET_VISUALS, {
+  "DOG-C06": {
+    tabs: [
+      {
+        id: "scale",
+        icon: "🎚",
+        label: "HHHHHMM 生活品質量表",
+        badge: "光譜尺",
+        type: "scale",
+        data: {
+          title: "高齡／安寧毛孩生活品質評估尺（HHHHHMM Quality of Life Scale）",
+          subtitle: "由獸醫腫瘤學家 Alice Villalobos 醫師建立：7 大指標（疼痛、飢餓、水分、衛生、快樂、行動、好日子比例）各 0–10 分，總分滿分 70 分。",
+          leftLabel: "0–35 分（嚴重受苦）",
+          midLabel: "36–50 分（需加強緩和照護）",
+          rightLabel: "51–70 分（良好生活品質）",
+          steps: [
+            {
+              shortLabel: "51–70 分",
+              levelTag: "良好安老",
+              color: "#10B981",
+              jp: "疼痛控制良好、願意進食喝水、仍對散步推車或家人互動有快樂反應",
+              zh: "好日子明顯多於壞日子，持續維持無障礙與半年健檢即可。",
+              scene: "維持現有高齡照護與定期追蹤"
+            },
+            {
+              shortLabel: "36–50 分",
+              levelTag: "加強緩和",
+              color: "#F59E0B",
+              jp: "[[開始需要輔具起身、食慾起伏、偶爾失禁或夜間焦躁]]，但經調整仍能安穩休息",
+              zh: "進入需要積極介入「安寧緩和醫療（Palliative Care）」的階段。",
+              scene: "與獸醫討論強化止痛、防褥瘡、居家營養支持與照護者喘息規劃"
+            },
+            {
+              shortLabel: "≤ 35 分",
+              levelTag: "安寧決策",
+              color: "#DC2626",
+              jp: "[[無法有效止痛、長期拒食脫水、無法翻身或反覆嚴重呼吸困難]]，壞日子已遠多於好日子",
+              zh: "代表毛孩每天承受的痛苦已超過快樂。",
+              scene: "全家與主治獸醫師深入討論最後階段的無痛尊嚴與告別規劃"
+            }
+          ]
+        }
+      }
+    ]
+  }
+});
+
+
+// Phase 3 Disease Specialty Visuals Overlay (IVDD 5級光譜尺 + FIP 鑑別矩陣)
+Object.assign(window.PET_VISUALS, {
+  "DOG-H03": {
+    tabs: [
+      {
+        id: "scale",
+        icon: "🎚",
+        label: "IVDD 神經 5 級分級尺",
+        badge: "光譜尺",
+        type: "scale",
+        data: {
+          title: "犬椎間盤突出（IVDD）神經學 1–5 級分級與處置時機光譜",
+          subtitle: "越早發現在第 1–2 級嚴格籠休，保守治療成功率越高；進入第 4–5 級屬分秒必爭的外科黃金窗！",
+          leftLabel: "Grade 1（僅背痛）",
+          midLabel: "Grade 3（無法行走）",
+          rightLabel: "Grade 5（深層痛覺喪失）",
+          steps: [
+            {
+              shortLabel: "Grade 1",
+              levelTag: "輕度痛",
+              color: "#10B981",
+              jp: "[[僅有背痛／弓背發抖慘叫]]，四肢步態完全正常",
+              zh: "保守治療（嚴格籠休 4–6 週＋獸醫止痛）恢復率 > 80–90%。",
+              scene: "立刻限制活動、水平托抱就醫"
+            },
+            {
+              shortLabel: "Grade 2",
+              levelTag: "共濟失調",
+              color: "#F59E0B",
+              jp: "[[後肢搖晃如喝醉、交叉打結、腳背偶爾翻折踩地]]，但仍可勉強自行行走",
+              zh: "脊髓已受壓迫，須由獸醫評估嚴格籠休或進階 MRI 手術。",
+              scene: "當日就醫＋嚴格籠休防惡化"
+            },
+            {
+              shortLabel: "Grade 3–4",
+              levelTag: "癱瘓急診",
+              color: "#EA580C",
+              jp: "[[後肢完全無法自行站立行走（癱瘓）]]，常合併無法自主排尿（需擠尿），但深層痛覺尚存",
+              zh: "減壓手術（半椎板切除術）恢復行走率高達 85–95%！",
+              scene: "立刻聯繫具備神經外科／MRI 能力醫院評估手術"
+            },
+            {
+              shortLabel: "Grade 5",
+              levelTag: "最高急診",
+              color: "#DC2626",
+              jp: "[[後肢完全癱瘓＋深層痛覺喪失]]（用力夾腳趾骨頭毫無回頭反應）",
+              zh: "黃金手術搶救窗為 [[24–48 小時內]]，時間拖越久預後越差，須立刻急診！",
+              scene: "分秒必爭！立刻衝神經外科急診！"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "CAT-H04": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "📊",
+        label: "口炎・感冒・FIP 鑑別表",
+        badge: "對照矩陣",
+        type: "matrix",
+        data: {
+          title: "貓咪拒食／發燒／流口水：口炎、貓感冒與 FIP 鑑別矩陣",
+          subtitle: "同樣表現出「食慾不振、變瘦、精神差」，透過關鍵合併特徵快速分辨就醫方向。",
+          headers: ["疾病類型", "好發族群", "病因／機轉", "典型核心症狀", "關鍵檢查與處置"],
+          rows: [
+            {
+              group: "🦷 口炎／牙吸收",
+              groupType: "g1",
+              noSpeak: true,
+              ending: "成貓至高齡貓",
+              rule: "口腔免疫發炎或牙根侵蝕神經",
+              after: "[[想吃卻咬一口慘叫逃開、臭口水帶血絲、抓嘴、毛不理變油]]",
+              zh: "全口齒科 X 光＋拔除病變牙齒（80%+ 顯著緩解）"
+            },
+            {
+              group: "🤧 貓上呼吸道",
+              groupType: "g2",
+              noSpeak: true,
+              ending: "幼貓／未打疫苗／高壓貓",
+              rule: "皰疹病毒 (FHV) 或卡里西 (FCV)",
+              after: "[[打噴嚏、濃鼻涕、眼紅流淚、舌頭破洞潰瘍]]",
+              zh: "支持療法、溫熱誘食、霧化舒緩與防二次細菌感染"
+            },
+            {
+              group: "💧 濕式 FIP",
+              groupType: "ex",
+              isException: true,
+              noSpeak: true,
+              ending: "2 歲以下年輕貓最高發",
+              rule: "冠狀病毒突變致血管炎滲出",
+              after: "[[抗生素無效高燒＋腹水（大肚子）或胸水喘氣＋暴瘦]]",
+              zh: "抽取腹胸水檢查＋血檢白球比 (A:G) → 儘早啟動抗病毒醫療！"
+            },
+            {
+              group: "🧠 乾式 FIP",
+              groupType: "ex",
+              isException: true,
+              noSpeak: true,
+              ending: "年輕貓或免疫低下貓",
+              rule: "多器官肉芽腫／眼與神經侵犯",
+              after: "[[持續發燒＋虹膜變色眼霧（葡萄膜炎）＋走路搖晃抽搐]]",
+              zh: "血檢 A:G 比、眼檢與 PCR → 及早抗病毒處置大幅提升治癒率！"
+            }
+          ],
+          exceptionNote: "現代抗病毒療法已徹底改寫 FIP 預後，早期確診介入治癒率極高，切勿因過時觀念輕言放棄！"
+        }
+      }
+    ]
+  }
+});

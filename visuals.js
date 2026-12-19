@@ -340,7 +340,7 @@
                 <div class="scale-item-jp">${formatHighlight(st.jp)}</div>
               </div>
               ${st.kana ? `<div class="kana-text">${formatKana(plain, st.kana)}</div>` : ""}
-              ${st.zh ? `<div class="zh-text" title="點擊顯示/隱藏解析">${escapeHtml(st.zh)}</div>` : ""}
+              ${st.zh ? `<div class="zh-text" title="點擊顯示/隱藏解析">${formatHighlight(st.zh)}</div>` : ""}
               ${st.scene ? `<span class="scale-scene-tag">🎯 建議處置：${escapeHtml(st.scene)}</span>` : ""}
             </div>
           </div>

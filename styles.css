@@ -1364,16 +1364,25 @@ html.dark-mode .species-row-label {
   .app-toolbar {
     position: static;
     padding: 8px 10px 6px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   .toolbar-inner {
     gap: 6px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   .toolbar-row-top {
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   /* Single-row horizontal swipeable Page Nav */
@@ -1384,6 +1393,9 @@ html.dark-mode .species-row-label {
     scrollbar-width: none;
     padding-bottom: 2px;
     gap: 6px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
   .page-nav-group::-webkit-scrollbar {
     display: none;
@@ -1404,6 +1416,9 @@ html.dark-mode .species-row-label {
     padding-top: 6px;
     padding-bottom: 2px;
     gap: 5px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
   .species-filter-row::-webkit-scrollbar {
     display: none;
