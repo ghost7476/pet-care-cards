@@ -591,7 +591,7 @@
     });
   }
 
-  // Export handlers (PNG current / full / story + Anki TSV)
+  // Export handlers (PNG current / full / story + Copy Summary)
   async function exportPng(exportMode) {
     const sheet = document.getElementById("activeCardSheet");
     if (!sheet) return;

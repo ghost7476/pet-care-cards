@@ -186,8 +186,8 @@
         `<line x1="40" y1="46" x2="554" y2="46" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />`
       );
       segs.push(`<polygon points="562,46 550,40 550,52" fill="#94A3B8" />`);
-      segs.push(`<text x="42" y="72" font-size="11" font-weight="700" fill="#94A3B8">過去</text>`);
-      segs.push(`<text x="558" y="72" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">未來</text>`);
+      segs.push(`<text x="42" y="72" font-size="11" font-weight="700" fill="#94A3B8">${escapeHtml(tr.startLabel || "初期")}</text>`);
+      segs.push(`<text x="558" y="72" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">${escapeHtml(tr.endLabel || "後期")}</text>`);
 
       // Optional duration highlight band (x1..x2)
       if (tr.band) {
@@ -246,7 +246,7 @@
       );
       segs.push(`<circle cx="${nowX}" cy="46" r="4" fill="#0F172A" />`);
       segs.push(
-        `<text x="${nowX}" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">▲ 現在</text>`
+        `<text x="${nowX}" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">${escapeHtml(tr.nowLabel || "▲ 關鍵節點")}</text>`
       );
 
       return `<svg viewBox="0 0 600 84" role="img" aria-label="${escapeHtml(tr.tag)}">${segs.join("")}</svg>`;
@@ -267,7 +267,7 @@
                 <div class="venn-ex-jp">${formatHighlight(tr.jp)}</div>
               </div>
               ${tr.kana ? `<div class="kana-text">${formatKana(plain, tr.kana)}</div>` : ""}
-              ${tr.zh ? `<div class="zh-text" title="點擊顯示/隱藏翻譯">${escapeHtml(tr.zh)}</div>` : ""}
+              ${tr.zh ? `<div class="zh-text">${escapeHtml(tr.zh)}</div>` : ""}
             </div>
           </div>
         `;
@@ -554,10 +554,9 @@
             <div class="arrow-ex-box">
               <div class="venn-ex-top">
                 <div class="venn-ex-jp">${formatHighlight(c.jp)}</div>
-                <button class="speak-btn" type="button" title="點擊朗讀日文" data-speak="${escapeHtml(plain)}">🔊</button>
               </div>
               ${c.kana ? `<div class="kana-text">${formatKana(plain, c.kana)}</div>` : ""}
-              ${c.zh ? `<div class="zh-text" title="點擊顯示/隱藏翻譯">${escapeHtml(c.zh)}</div>` : ""}
+              ${c.zh ? `<div class="zh-text">${escapeHtml(c.zh)}</div>` : ""}
             </div>
           </div>
         `;
