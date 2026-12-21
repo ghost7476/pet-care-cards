@@ -18,13 +18,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219-12" />
   <link rel="stylesheet" href="visuals.css?v=20261219-10" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="寵物圖卡工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn hub-home-link" href="https://vicatlas.cc/" title="回到心智圖學習基地">🧭 學習基地</a>
           <a class="nav-link-btn active-page" href="index.html">🏠 照護與高齡</a>
           <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
@@ -32,7 +32,26 @@
           <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
           <a class="nav-link-btn ref-link" href="reference.html">📋 毒物與病史卡</a>
         </div>
-
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="動物物種篩選">
+        <span class="species-row-label">🐾 選擇寵物：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部</button>
+        <button class="level-tab" data-level="DOG" type="button">🐶 狗</button>
+        <button class="level-tab" data-level="CAT" type="button">🐱 貓</button>
+        <button class="level-tab" data-level="RAB" type="button">🐰 兔</button>
+        <button class="level-tab" data-level="HAM" type="button">🐹 鼠</button>
+        <button class="level-tab" data-level="BRD" type="button">🦜 鳥</button>
+        <button class="level-tab" data-level="TRT" type="button">🐢 龜</button>
+        <button class="level-tab" data-level="GCK" type="button">🦎 守宮</button>
+        <button class="level-tab" data-level="FSH" type="button">🐠 魚</button>
+        <button class="level-tab" data-level="GNP" type="button">🦫 天竺鼠</button>
+        <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
+        <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
+        <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
+        <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
+        <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
+      </div>
         <div class="toolbar-actions">
           <input id="searchInput" class="search-input" type="search" placeholder="搜尋物種、高齡、牧草..." aria-label="搜尋照護圖卡" />
           <div class="export-group">
@@ -58,25 +77,6 @@
           </div>
           <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
         </div>
-      </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="動物物種篩選">
-        <span class="species-row-label">🐾 選擇寵物：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部</button>
-        <button class="level-tab" data-level="DOG" type="button">🐶 狗</button>
-        <button class="level-tab" data-level="CAT" type="button">🐱 貓</button>
-        <button class="level-tab" data-level="RAB" type="button">🐰 兔</button>
-        <button class="level-tab" data-level="HAM" type="button">🐹 鼠</button>
-        <button class="level-tab" data-level="BRD" type="button">🦜 鳥</button>
-        <button class="level-tab" data-level="TRT" type="button">🐢 龜</button>
-        <button class="level-tab" data-level="GCK" type="button">🦎 守宮</button>
-        <button class="level-tab" data-level="FSH" type="button">🐠 魚</button>
-        <button class="level-tab" data-level="GNP" type="button">🦫 天竺鼠</button>
-        <button class="level-tab" data-level="SGL" type="button">🐿️ 蜜袋鼯</button>
-        <button class="level-tab" data-level="HDG" type="button">🦔 刺蝟</button>
-        <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
-        <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
-        <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
       </div>
     </div>
   </nav>
@@ -110,6 +110,6 @@
   <script src="data/clinical_overlay.js?v=20261219-10"></script>
   <script src="visuals.js?v=20261219-13"></script>
   <script src="app.js?v=20261219-10"></script>
-  <script src="site_ux.js?v=20261219-12"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>

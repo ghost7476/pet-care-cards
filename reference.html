@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261219-12" />
-  <link rel="stylesheet" href="site_ux.css?v=20261219-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
   <style>
     .ref-wrap { max-width: 960px; margin: 14px auto 48px; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
     .ref-tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: var(--bg-card); padding: 8px; border-radius: 14px; border: 1.5px solid #DCE3EA; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
@@ -119,9 +119,9 @@
 </head>
 <body>
   <nav class="app-toolbar" aria-label="速查工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn hub-home-link" href="https://vicatlas.cc/" title="回到心智圖學習基地">🧭 學習基地</a>
           <a class="nav-link-btn" href="index.html">🏠 照護與高齡</a>
           <a class="nav-link-btn behavior-link" href="behavior.html">🐾 行為解讀</a>
@@ -129,10 +129,9 @@
           <a class="nav-link-btn" href="scenarios.html">🚨 突發情境</a>
           <a class="nav-link-btn ref-link active-page" href="reference.html">📋 毒物與病史卡</a>
         </div>
-        <div class="toolbar-actions"></div>
       </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="物種篩選">
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="物種篩選">
         <span class="species-row-label">🐾 篩選物種：</span>
         <button class="level-tab active" data-level="ALL" type="button">全部</button>
         <button class="level-tab" data-level="DOG" type="button">🐶 狗</button>
@@ -149,6 +148,8 @@
         <button class="level-tab" data-level="FRG" type="button">🐸 角蛙</button>
         <button class="level-tab" data-level="FRT" type="button">🦡 雪貂</button>
         <button class="level-tab" data-level="CHN" type="button">🐭 龍貓</button>
+      </div>
+        <div class="toolbar-actions" hidden></div>
       </div>
     </div>
   </nav>
@@ -813,6 +814,6 @@
       });
     })();
   </script>
-  <script src="site_ux.js?v=20261219-12"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>
