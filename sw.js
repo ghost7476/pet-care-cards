@@ -1,5 +1,5 @@
 // Pet Care & Clinical Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "pet-care-cards-pwa-v20261221-100";
+const CACHE_NAME = "pet-care-cards-pwa-v20261221-101";
 
 const CORE_ASSETS = [
   "./",
@@ -54,6 +54,22 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Network-first with cache fallback so updates apply immediately while preserving full offline PWA support
+  // Network-first for HTML pages so fresh updates show immediately (fallback to cache when offline)
+  if (req.mode === "navigate" || url.pathname.endsWith(".html")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(req)
       .then((res) => {
