@@ -245,7 +245,7 @@
         badge: `🏠 照護 · ${c.species}`,
         title: `[${c.id}] ${c.title}`,
         sub: c.core,
-        url: `index.html#${c.species}/${c.id}`,
+        url: `care.html#${c.species}/${c.id}`,
         haystack: `${c.id} ${c.species} ${c.title} ${c.core} ${c.memory || ""}`.toLowerCase()
       });
     });
